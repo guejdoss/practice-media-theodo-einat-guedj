@@ -672,6 +672,8 @@ const cases=[
   proof:"The project is played with the revenue team, not only the CIO. It is the way into executive committees."}
 ];
 const IC={play:'<path d="M8 5l11 7-11 7z"/>',mag:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',ad:'<path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',chef:'<path d="M6 14a4 4 0 1 1 3-7 4 4 0 0 1 6 0 4 4 0 1 1 3 7v6H6z"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/>'};
+const IMG=[["HPI","https://static.tvmaze.com/uploads/images/original_untouched/310/775589.jpg"],["Les Rivières pourpres","https://static.tvmaze.com/uploads/images/original_untouched/177/444214.jpg"],["Le Bureau des légendes","https://static.tvmaze.com/uploads/images/original_untouched/247/619649.jpg"],["Astrid et Raphaëlle","https://static.tvmaze.com/uploads/images/original_untouched/632/1582246.jpg"],["Capitaine Marleau","https://static.tvmaze.com/uploads/images/original_untouched/412/1030352.jpg"],["Section de recherches","https://static.tvmaze.com/uploads/images/original_untouched/23/59935.jpg"],["Koh-Lanta","https://static.tvmaze.com/uploads/images/original_untouched/60/151518.jpg"],["The Voice","https://static.tvmaze.com/uploads/images/original_untouched/116/290383.jpg"]];
+const imgOf=n=>{const m=IMG.find(x=>n.startsWith(x[0]));return m?m[1]:null};
 const profiles={
  "Series fan":{liked:"HPI",t:[["Resume","HPI, season 4, episode 6","#294f73","play",1],["Sunday crime drama","Les Rivières pourpres","#5b3a8c","mag"],["Ad slot","Ad targeted at series fans","ad","ad"],["New saga","Le Bureau des légendes","#1c7c54","star"],["Same humour","Astrid et Raphaëlle","#8c5a3a","mag"],["Same heroine","Capitaine Marleau","#346795","star"],["Ad slot","Targeted ad","ad","ad"],["Same format","Section de recherches","#3a6c8c","play"]]},
  "Sports fan":{liked:"Téléfoot",t:[["Live","Ligue 1, the multiplex","#1c7c54","live",0],["3-min highlights","The last Classique","#294f73","ball"],["Ad slot","Sports-targeted ad","ad","ad"],["Pre-match","Téléfoot","#346795","ball"],["Goals","Goals of the week","#2d6a4f","ball"],["The debate","L'Équipe du soir","#5b3a8c","mic"],["Ad slot","Targeted ad","ad","ad"],["Sports doc","Behind the scenes of a club","#8c5a3a","film"]]},
@@ -684,7 +686,7 @@ tabs.innerHTML=cases.map((c,i)=>`<button class="tab" role="tab" aria-selected="$
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curCase=+b.dataset.i;tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));renderCase()});
 const renderRails=()=>{
   const p=profiles[curProf].t;
-  const tiles=(a,o)=>a.map((t,i)=>`<button type="button" class="tile ${t[2]==="ad"?"ad":""}" data-t="${i+o}" style="${t[2]==="ad"?"":"background:linear-gradient(160deg,"+t[2]+","+t[2]+"cc)"};animation-delay:${i*60}ms"><span class="gi"><svg viewBox="0 0 24 24">${IC[t[3]]}</svg></span><small>${esc(t[0])}</small><span><strong>${esc(t[1])}</strong>${t[4]?'<span class="pg" style="display:block;margin-top:6px"><i></i></span>':""}</span></button>`).join("");
+  const tiles=(a,o)=>a.map((t,i)=>`<button type="button" class="tile ${t[2]==="ad"?"ad":""}" data-t="${i+o}" style="${t[2]==="ad"?"":imgOf(t[1])?"background:linear-gradient(to top,rgba(8,14,24,.92),rgba(8,14,24,.15) 65%),url("+imgOf(t[1])+") center 22%/cover,"+t[2]:"background:linear-gradient(160deg,"+t[2]+","+t[2]+"cc)"};animation-delay:${i*60}ms">${t[2]!=="ad"&&imgOf(t[1])?"":`<span class="gi"><svg viewBox="0 0 24 24">${IC[t[3]]}</svg></span>`}<small>${esc(t[0])}</small><span><strong>${esc(t[1])}</strong>${t[4]?'<span class="pg" style="display:block;margin-top:6px"><i></i></span>':""}</span></button>`).join("");
   return `<div class="rail"><p>Recommended for this profile</p><div class="row">${tiles(p.slice(0,4),0)}</div></div><div class="rail"><p>Because this profile liked ${esc(profiles[curProf].liked)}</p><div class="row">${tiles(p.slice(4),4)}</div></div>`;
 };
 const renderDemo=()=>{
@@ -708,8 +710,9 @@ const renderDemo=()=>{
     <div class="cnt"><span>Archive hours described (pilot goal)</span><b id="hrs">0</b></div>`;
     const run=()=>{clearT();if(!$("#fr0"))return;frames.forEach((f,i)=>{$("#fr"+i).classList.remove("on");$("#fc"+i).textContent=""});groups.forEach((g,i)=>$("#gp"+i).innerHTML="");$("#hrs").textContent="0";
       let t=0;frames.forEach((f,i)=>{timers.push(setTimeout(()=>{frames.forEach((x,j)=>$("#fr"+j)&&$("#fr"+j).classList.toggle("on",j===i));const c=$("#fc"+i);if(c)c.textContent=f[1]},t));t+=700});
-      groups.forEach((g,gi)=>g[1].forEach(tg=>{timers.push(setTimeout(()=>{const el=$("#gp"+gi);if(el)el.insertAdjacentHTML("beforeend",`<span class="tg"><b>${esc(tg[0])}</b> ${esc(tg[1])}</span>`)},t));t+=220}));
-      const t0=t;for(let k=1;k<=20;k++)timers.push(setTimeout(()=>{const h=$("#hrs");if(h)h.textContent=k===20?"1,000":String(k*50)},t0+k*45));
+      const T=t,all=[];groups.forEach((g,gi)=>g[1].forEach(tg=>all.push([gi,tg])));const st=T/all.length;
+      all.forEach(([gi,tg],k)=>timers.push(setTimeout(()=>{const el=$("#gp"+gi);if(el)el.insertAdjacentHTML("beforeend",`<span class="tg"><b>${esc(tg[0])}</b> ${esc(tg[1])}</span>`)},k*st)));
+      for(let k=1;k<=20;k++)timers.push(setTimeout(()=>{const h=$("#hrs");if(h)h.textContent=k===20?"1,000":String(k*50)},k*T/20));const t0=T-1000+300;
       timers.push(setTimeout(()=>frames.forEach((x,j)=>$("#fr"+j)&&$("#fr"+j).classList.remove("on")),t0+1000))};
     $("#go").onclick=run;run();
   }else{
