@@ -373,6 +373,17 @@ li>ul{list-style-type:circle!important}
 .ask .acts .btn.b{background:transparent;border-color:#fff;color:#fff}
 .acts .tel{margin:0 2px 0 6px;font-size:16px}
 .net{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#fff;background:var(--or);border-radius:999px;padding:2px 8px;vertical-align:middle}
+.meth{background:var(--bl2);border-radius:18px;padding:20px 22px;margin:18px 0 8px}
+.meth .sub{color:var(--ink3);font-size:14.5px;margin:2px 0 14px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;counter-reset:st}
+.fs{position:relative;background:var(--bg);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fs:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--or);font-weight:700;font-size:18px}
+.fs .n{width:28px;height:28px;border-radius:8px;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.fs b{font-size:15px;color:var(--ink);line-height:1.25}
+.fs>span:nth-of-type(2){font-size:14px;line-height:1.4}
+.fs .ex{font-size:13.5px;color:var(--ink2,inherit);border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.fs .ex i{font-style:normal;font-weight:600;color:var(--bl)}
+@media(max-width:960px){.flow{grid-template-columns:1fr;gap:20px}.fs:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -536,13 +547,7 @@ li>ul{list-style-type:circle!important}
     </div>
   </div>
 
-  <div class="pitch"><h3>Example : how I would build the proposal for an existing client</h3><ul style="list-style:disc;padding-left:22px;display:grid;gap:4px;font-size:15.5px">
-    <li><b>Account</b> : France TV, already a client</li>
-    <li><b>Need</b> : €146M of savings in 2026, archives to make the most of</li>
-    <li><b>Offer</b> : the indexed catalogue pilot, 12 weeks, 1,000 hours of archives described</li>
-    <li><b>Team</b> : me (client relationship, scoping, follow-up), a Solution Architect, 2 to 3 Data & AI experts</li>
-    <li><b>Follow-up</b> : a check-in every 2 weeks with the CIO and the content team</li>
-    <li><b>Price</b> : to set with the team</li></ul></div>
+  <div class="meth"><h3>How I sell, on an example : France TV, already a client</h3><p class="sub">Understand the need, turn it into an opportunity, bring in the right experts internally, carry the proposal on my own, then follow the project.</p><div class="flow"><div class="fs"><span class="n">1</span><b>Understand the need</b><span>With the CIO, then the content team</span><span class="ex"><i>Example :</i> €146M of savings in 2026, archives to make the most of</span></div><div class="fs"><span class="n">2</span><b>Turn it into an opportunity</b><span>A concrete offer, with a business metric</span><span class="ex"><i>Example :</i> The indexed catalogue pilot : 12 weeks, 1,000 hours of archives described</span></div><div class="fs"><span class="n">3</span><b>Bring in the right people internally</b><span>The tech who designs the solution, the experts who deliver it</span><span class="ex"><i>Example :</i> A Solution Architect, 2 to 3 Data & AI experts, schedule and price set with them</span></div><div class="fs"><span class="n">4</span><b>Carry the proposal on my own</b><span>I write it and I defend it</span><span class="ex"><i>Example :</i> Context, offer, team, schedule, price, pitch to the CIO</span></div><div class="fs"><span class="n">5</span><b>Follow the project and prepare what comes next</b><span>The client relationship does not stop at signing</span><span class="ex"><i>Example :</i> A check-in every 2 weeks with the CIO and content team, then subtitling and audio description</span></div></div></div>
 
   <div class="prop" id="comptes">
     <div class="ph3"><b>2</b><h2>31 accounts, from media to leisure and entertainment</h2></div>

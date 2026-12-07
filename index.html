@@ -373,6 +373,17 @@ li>ul{list-style-type:circle!important}
 .ask .acts .btn.b{background:transparent;border-color:#fff;color:#fff}
 .acts .tel{margin:0 2px 0 6px;font-size:16px}
 .net{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#fff;background:var(--or);border-radius:999px;padding:2px 8px;vertical-align:middle}
+.meth{background:var(--bl2);border-radius:18px;padding:20px 22px;margin:18px 0 8px}
+.meth .sub{color:var(--ink3);font-size:14.5px;margin:2px 0 14px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;counter-reset:st}
+.fs{position:relative;background:var(--bg);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fs:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--or);font-weight:700;font-size:18px}
+.fs .n{width:28px;height:28px;border-radius:8px;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.fs b{font-size:15px;color:var(--ink);line-height:1.25}
+.fs>span:nth-of-type(2){font-size:14px;line-height:1.4}
+.fs .ex{font-size:13.5px;color:var(--ink2,inherit);border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.fs .ex i{font-style:normal;font-weight:600;color:var(--bl)}
+@media(max-width:960px){.flow{grid-template-columns:1fr;gap:20px}.fs:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -536,13 +547,7 @@ li>ul{list-style-type:circle!important}
     </div>
   </div>
 
-  <div class="pitch"><h3>Exemple : comment je monterais la proposition pour un client existant</h3><ul style="list-style:disc;padding-left:22px;display:grid;gap:4px;font-size:15.5px">
-    <li><b>Compte</b> : France TV, déjà client</li>
-    <li><b>Besoin</b> : 146 M€ d'effort en 2026, des archives à valoriser</li>
-    <li><b>Offre</b> : le pilote du catalogue indexé, 12 semaines, 1 000 heures d'archives décrites</li>
-    <li><b>Équipe</b> : moi (relation client, cadrage, suivi), un Solution Architect, 2 à 3 experts Data & AI</li>
-    <li><b>Suivi</b> : un point toutes les 2 semaines avec la DSI et la direction des contenus</li>
-    <li><b>Prix</b> : à fixer avec l'équipe</li></ul></div>
+  <div class="meth"><h3>Ma méthode pour vendre, sur un exemple : France TV, déjà client</h3><p class="sub">Comprendre le besoin, le traduire en opportunité, mobiliser les bons experts en interne, porter la proposition seule, puis suivre le projet.</p><div class="flow"><div class="fs"><span class="n">1</span><b>Comprendre le besoin</b><span>Avec la DSI, puis la direction des contenus</span><span class="ex"><i>Exemple :</i> 146 M€ d'effort en 2026, des archives à valoriser</span></div><div class="fs"><span class="n">2</span><b>Le traduire en opportunité</b><span>Une offre concrète, avec un indicateur business</span><span class="ex"><i>Exemple :</i> Le pilote du catalogue indexé : 12 semaines, 1 000 heures d'archives décrites</span></div><div class="fs"><span class="n">3</span><b>Aller chercher les bons profils en interne</b><span>Le tech qui dessine la solution, les experts qui la livrent</span><span class="ex"><i>Exemple :</i> Un Solution Architect, 2 à 3 experts Data & AI, le planning et le prix calés avec eux</span></div><div class="fs"><span class="n">4</span><b>Porter la proposition en autonomie</b><span>Je l'écris et je la défends</span><span class="ex"><i>Exemple :</i> Contexte, offre, équipe, planning, prix, soutenance devant la DSI</span></div><div class="fs"><span class="n">5</span><b>Suivre le projet et préparer la suite</b><span>Le lien client ne s'arrête pas à la signature</span><span class="ex"><i>Exemple :</i> Un point toutes les 2 semaines avec la DSI et les contenus, puis le sous-titrage et l'audiodescription</span></div></div></div>
 
   <div class="prop" id="comptes">
     <div class="ph3"><b>2</b><h2>31 comptes, des médias aux loisirs et au divertissement</h2></div>
