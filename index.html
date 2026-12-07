@@ -842,7 +842,7 @@ const mk=v=>`<span class="m ${v===2?"f":v===1?"h":""}" aria-label="${["secondair
 $("#fit tbody").innerHTML=fit.map(r=>`<tr><td>${esc(r[0])}</td><td>${mk(r[1])}</td><td>${mk(r[2])}</td><td>${mk(r[3])}</td></tr>`).join("");
 
 /* proposition 2 */
-const segs={c:["Chaînes et régies","#ff512c"],p:["Audiovisuel public","#294f73"],s:["Streaming et production","#7c3aed"],r:["Presse et sport","#1c7c54"],l:["Loisirs et voyages","#c2410c"],e:["Jeux, musique et cinéma","#db2777"]};
+const segs={c:["Chaînes privées et régies","#ff512c"],p:["Audiovisuel public","#294f73"],s:["Streaming et production","#7c3aed"],r:["Presse et sport","#1c7c54"],l:["Loisirs et voyages","#c2410c"],e:["Jeux, musique et cinéma","#db2777"]};
 const acc=[
  {n:"TF1",s:"c",ref:1,p:5,a:5,why:"Pub linéaire en baisse de 11 % au T1 2026, marge à 2,8 %. TF1+ est sur Netflix depuis l'été 2026, et IA Autopilot arrive en 2027.",ang:"Prolonger TF1+ : home personnalisée et régie prête pour les agents IA.",door:"Client de référence, témoignage de Claire Basini (directrice générale adjointe)."},
  {n:"M6 Groupe",s:"c",ref:1,p:5,a:4,why:"80 M€ d'économies d'ici 2030 avec l'IA comme levier, plus de 200 M€ visés en streaming en 2028, M6 Agents et Ad Manager+ en janvier 2027.",ang:"Régie prête pour les agents IA et productivité par l'IA.",door:"Client Theodo (logo sur le site)."},
@@ -878,7 +878,7 @@ const acc=[
 ];
 let segOn="all",sel=-1,cellSel=null;
 $("#lg").innerHTML=`<span><i class="ring">✓</i>Déjà client Theodo</span><span><i class="hot"></i>Cibles prioritaires</span>`;
-const segShort={c:"Chaînes",p:"Public",s:"Streaming",r:"Presse et sport",l:"Loisirs",e:"Divertissement"};
+const segShort={c:"Chaînes privées",p:"Public",s:"Streaming",r:"Presse et sport",l:"Loisirs",e:"Divertissement"};
 const filt=$("#filt");
 filt.innerHTML=`<button class="fb on" data-s="all">Tous</button>`+Object.entries(segs).map(([k,v])=>`<button class="fb" data-s="${k}"><i class="dot" style="background:${v[1]};margin:0"></i>${esc(segShort[k])}</button>`).join("")+`<button class="fb" data-s="ref">Clients Theodo</button>`;
 filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(!vis.includes(sel))sel=-1;renderAcc()});

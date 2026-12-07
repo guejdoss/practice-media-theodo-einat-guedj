@@ -842,7 +842,7 @@ const mk=v=>`<span class="m ${v===2?"f":v===1?"h":""}" aria-label="${["secondary
 $("#fit tbody").innerHTML=fit.map(r=>`<tr><td>${esc(r[0])}</td><td>${mk(r[1])}</td><td>${mk(r[2])}</td><td>${mk(r[3])}</td></tr>`).join("");
 
 /* proposition 2 */
-const segs={c:["Channels and ad sales","#ff512c"],p:["Public broadcasting","#294f73"],s:["Streaming and production","#7c3aed"],r:["Press and sport","#1c7c54"],l:["Leisure and travel","#c2410c"],e:["Games, music and film","#db2777"]};
+const segs={c:["Private channels and ad sales","#ff512c"],p:["Public broadcasting","#294f73"],s:["Streaming and production","#7c3aed"],r:["Press and sport","#1c7c54"],l:["Leisure and travel","#c2410c"],e:["Games, music and film","#db2777"]};
 const acc=[
  {n:"TF1",s:"c",ref:1,p:5,a:5,why:"Linear ads down 11 % in Q1 2026, 2.8 % margin. TF1+ has been on Netflix since summer 2026, and IA Autopilot arrives in 2027.",ang:"Extend TF1+ : personalised home and ad sales ready for AI agents.",door:"Reference client, testimonial by Claire Basini (deputy CEO)."},
  {n:"M6 Groupe",s:"c",ref:1,p:5,a:4,why:"€80M of savings by 2030 with AI as a lever, more than €200M targeted in streaming in 2028, M6 Agents and Ad Manager+ in January 2027.",ang:"Ad sales ready for AI agents and productivity through AI.",door:"Theodo client (logo on the website)."},
@@ -878,7 +878,7 @@ const acc=[
 ];
 let segOn="all",sel=-1,cellSel=null;
 $("#lg").innerHTML=`<span><i class="ring">✓</i>Already a Theodo client</span><span><i class="hot"></i>Priority targets</span>`;
-const segShort={c:"Channels",p:"Public",s:"Streaming",r:"Press and sport",l:"Leisure",e:"Entertainment"};
+const segShort={c:"Private channels",p:"Public",s:"Streaming",r:"Press and sport",l:"Leisure",e:"Entertainment"};
 const filt=$("#filt");
 filt.innerHTML=`<button class="fb on" data-s="all">All</button>`+Object.entries(segs).map(([k,v])=>`<button class="fb" data-s="${k}"><i class="dot" style="background:${v[1]};margin:0"></i>${esc(segShort[k])}</button>`).join("")+`<button class="fb" data-s="ref">Theodo clients</button>`;
 filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(!vis.includes(sel))sel=-1;renderAcc()});
