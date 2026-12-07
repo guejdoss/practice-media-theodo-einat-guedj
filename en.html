@@ -410,6 +410,16 @@ li>ul{list-style-type:circle!important}
 .nx .ni{flex:none;width:52px;height:52px;border-radius:14px;background:var(--or);display:grid;place-items:center;box-shadow:0 6px 16px rgba(255,81,44,.3)}
 .nx .ni svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nx a{color:var(--or);font-weight:600}
+.p90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.p90c{background:var(--bg2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--or)}
+.p90c:nth-child(2){border-top-color:var(--bl)}.p90c:nth-child(3){border-top-color:var(--gr)}
+.p90c .d{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.p90c h3{margin:0;font-size:20px}
+.p90c ul{padding-left:18px;display:grid;gap:4px;font-size:15px}
+.p90c .r{margin-top:auto;font-size:14px;font-weight:600;background:var(--bg);border-radius:10px;padding:8px 10px}
+.m90{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:15px}
+.m90 b{margin-right:4px}.m90 span{border:2px solid var(--bl);border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px}
+@media(max-width:860px){.p90{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -618,18 +628,10 @@ li>ul{list-style-type:circle!important}
 
 <section class="band" id="jours"><div class="in">
   <div class="step"><b>6</b>My 90 days</div>
-  <h2>My first 90 days, week by week</h2>
-  <p class="lead">A draft, to adjust after listening to you, as a freelancer or in a role. If I start in early January, day 80 falls during Séries Mania.</p>
-  <div class="phs" id="ph"></div>
-  <div class="wk" id="wk"></div>
-  <div class="j90"><h3>What we measure on day 90</h3><ul>
-    <li>Meetings won with CEOs and revenue heads</li>
-    <li>Pipeline created, in euros</li>
-    <li>Response time on tenders</li>
-    <li>At least one AI pilot proposed to a client</li>
-    <li>The plan for the next 6 months, agreed with you</li>
-    <li>Figures-based goals set together on day 30</li>
-  </ul></div>
+  <h2>My first 90 days, in 3 steps</h2>
+  <p class="lead">A draft to adjust with you. If I start in early January, day 80 falls during Séries Mania.</p>
+  <div class="p90"><div class="p90c"><span class="d">Days 1 to 30</span><h3>Listen and map</h3><ul><li>20 interviews : you, the Solution Architects, the client project leads</li><li>The 31 accounts in the CRM</li><li>A 30-minute pipeline review every Monday</li></ul><div class="r">Result : A direction note agreed with you</div></div><div class="p90c"><span class="d">Days 31 to 60</span><h3>Package and sell</h3><ul><li>An AI offer packaged with the Data & AI team</li><li>3 meetings at TF1, M6 and France TV, beyond the CIO</li><li>A kit to answer tenders faster</li></ul><div class="r">Result : An offer ready to present</div></div><div class="p90c"><span class="d">Days 61 to 90</span><h3>Sign and open</h3><ul><li>A first pilot proposed to an existing client</li><li>3 accounts opened through my network : Mediawan, Federation Studios, Asmodee</li><li>Séries Mania, 23 to 25 March</li></ul><div class="r">Result : Pipeline, in euros</div></div></div>
+  <div class="m90"><b>On day 90, we measure</b><span>meetings won</span><span>pipeline created</span><span>1 pilot proposed</span><span>the 6-month plan</span></div>
 </div></section>
 
 <section class="band" id="contact" style="padding-top:0"><div class="in">
@@ -922,8 +924,8 @@ const renderPh=()=>{
   $("#ph").innerHTML=phases.map((x,i)=>`<button class="phb ${i===phSel?"on":""}" data-i="${i}"><b>${esc(x.n)}</b>${esc(x.t)}</button>`).join("");
   $("#wk").innerHTML=phases[phSel].w.map((w,i)=>`<div class="wkc" style="animation-delay:${i*70}ms"><div class="w">${esc(w.w)}</div><h3>${esc(w.h)}</h3><ul>${w.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="out">${esc(w.o)}</div></div>`).join("");
 };
-$("#ph").addEventListener("click",e=>{const b=e.target.closest(".phb");if(b){phSel=+b.dataset.i;renderPh()}});
-renderPh();
+$("#ph")&&$("#ph").addEventListener("click",e=>{const b=e.target.closest(".phb");if(b){phSel=+b.dataset.i;renderPh()}});
+if($("#ph"))renderPh();
 
 /* proposition 3 */
 const ev=[
