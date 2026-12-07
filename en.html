@@ -897,7 +897,7 @@ $("#lg").innerHTML=`<span><i class="ring">✓</i>Already a Theodo client</span><
 const segShort={m:"Media",e:"Entertainment",l:"Leisure"};
 const filt=$("#filt");
 filt.innerHTML=`<button class="fb on" data-s="all">All</button>`+Object.entries(segs).map(([k,v])=>`<button class="fb" data-s="${k}"><i class="dot" style="background:${v[1]};margin:0"></i>${esc(segShort[k])}</button>`).join("")+`<button class="fb" data-s="ref">Theodo clients</button>`;
-filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(!vis.includes(sel))sel=-1;renderAcc()});
+filt.addEventListener("click",e=>{let b=e.target.closest(".fb");if(!b)return;if(b.dataset.s===segOn&&segOn!=="all")b=filt.querySelector('[data-s="all"]');segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));sel=-1;cellSel=null;renderAcc()});
 const show=i=>segOn==="all"||(segOn==="ref"?acc[i].ref:acc[i].s===segOn);
 const mx=$("#mx");
 const band=v=>v>=4?2:v===3?1:0;
