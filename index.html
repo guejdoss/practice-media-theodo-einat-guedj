@@ -401,7 +401,7 @@ h3 .or{color:var(--or)}
       <li><b>L'accompagnement d'artistes</b> :<ul>
         <li>le jeune réalisateur Yohan Levy</li>
         <li>l'actrice Mélissa Guers (La Fille au bracelet, nommée aux César)</li></ul></li>
-      <li><b>Côté chaînes</b> : Muriel Attal (directrice de la communication, France Télévisions), une connaissance personnelle, et je suis membre du MediaClub</li>
+      <li><b>Côté chaînes</b> : Muriel Attal (directrice de la communication, France Télévisions) et Jérémie Khiat (directeur de la comédie de Canal+, N-1 de Maxime Saada), des connaissances personnelles, et je suis membre du MediaClub</li>
     </ul></div>
   </div>
   <div class="acts">
@@ -496,7 +496,7 @@ h3 .or{color:var(--or)}
       <li>une home qui s'adapte à chaque spectateur, pour vendre plus de pub</li>
       <li>un catalogue décrit par l'IA, pour retrouver, sous-titrer et revendre les archives</li>
       <li>une régie que les agents IA des annonceurs savent lire, pour ne pas rater les achats de pub de 2027</li></ul></li>
-    <li><b>À qui :</b> 21 comptes<ul>
+    <li><b>À qui :</b> 31 comptes, des médias aux loisirs et au divertissement<ul>
       <li>classés selon leur potentiel et la facilité d'y entrer</li>
       <li>avec pour chacun mon angle et ma porte d'entrée</li></ul></li>
     <li><b>Où les rencontrer :</b> un calendrier 2027<ul>
@@ -519,8 +519,9 @@ h3 .or{color:var(--or)}
   </div>
 
   <div class="prop" id="comptes">
-    <div class="ph3"><b>2</b><h2>Les 21 comptes à ouvrir en priorité</h2></div>
+    <div class="ph3"><b>2</b><h2>31 comptes, des médias aux loisirs et au divertissement</h2></div>
     <p class="answers">Répond à la question <b>3</b> de l'enjeu. Choisis un compte pour voir pourquoi maintenant, l'angle d'attaque et ma porte d'entrée.</p>
+    <p class="answers"><b>Une lecture de l'extérieur</b> : le potentiel et surtout la facilité d'accès sont mes hypothèses. Tu sais en interne ce que je ne vois pas : c'est la première chose que j'aimerais corriger avec toi.</p>
     <div class="filt" id="filt"></div>
     <div class="lg" id="lg"></div>
     <div class="map">
@@ -760,12 +761,12 @@ const mk=v=>`<span class="m ${v===2?"f":v===1?"h":""}" aria-label="${["secondair
 $("#fit tbody").innerHTML=fit.map(r=>`<tr><td>${esc(r[0])}</td><td>${mk(r[1])}</td><td>${mk(r[2])}</td><td>${mk(r[3])}</td></tr>`).join("");
 
 /* proposition 2 */
-const segs={c:["Chaînes et régies","#ff512c"],p:["Audiovisuel public","#294f73"],s:["Streaming et production","#7c3aed"],r:["Presse et sport","#1c7c54"],l:["Loisirs et jeux","#c2410c"]};
+const segs={c:["Chaînes et régies","#ff512c"],p:["Audiovisuel public","#294f73"],s:["Streaming et production","#7c3aed"],r:["Presse et sport","#1c7c54"],l:["Loisirs et voyages","#c2410c"],e:["Jeux, musique et cinéma","#db2777"]};
 const acc=[
  {n:"TF1",s:"c",ref:1,p:5,a:5,why:"Pub linéaire en baisse de 11 % au T1 2026, marge à 2,8 %. TF1+ est sur Netflix depuis l'été 2026, et IA Autopilot arrive en 2027.",ang:"Prolonger TF1+ : home personnalisée et régie prête pour les agents IA.",door:"Client de référence, témoignage de Claire Basini (directrice générale adjointe)."},
  {n:"M6 Groupe",s:"c",ref:1,p:5,a:4,why:"80 M€ d'économies d'ici 2030 avec l'IA comme levier, plus de 200 M€ visés en streaming en 2028, M6 Agents et Ad Manager+ en janvier 2027.",ang:"Régie prête pour les agents IA et productivité par l'IA.",door:"Client Theodo (logo sur le site)."},
- {n:"France Télévisions",s:"p",ref:1,p:4,a:4,why:"-65 M€ en 2026, la plus grande réorganisation depuis 20 ans, une direction de l'IA au Comex.",ang:"Catalogue indexé, sous-titrage et audiodescription.",door:"Client Theodo, et Muriel (France Télévisions), qui a déjà relayé mon profil."},
- {n:"Canal+",s:"s",ref:1,p:5,a:3,why:"Intégration de MultiChoice, objectif de 100 M d'abonnés en 2030, +40 % d'inventaire digital prévu en 2027, agent vendeur annoncé.",ang:"App universelle multi-pays et régie prête pour les agents IA.",door:"Cité dans les offres Theodo. Pascal Caucheteux (Why Not Productions) a pensé à un contact chez Canal+ pour moi."},
+ {n:"France Télévisions",s:"p",ref:1,p:4,a:4,why:"-65 M€ en 2026, la plus grande réorganisation depuis 20 ans, une direction de l'IA au Comex.",ang:"Catalogue indexé, sous-titrage et audiodescription.",door:"Client Theodo, et Muriel Attal (directrice de la communication), une connaissance personnelle."},
+ {n:"Canal+",s:"s",ref:1,p:5,a:3,why:"Intégration de MultiChoice, objectif de 100 M d'abonnés en 2030, +40 % d'inventaire digital prévu en 2027, agent vendeur annoncé.",ang:"App universelle multi-pays et régie prête pour les agents IA.",door:"Client Theodo. Jérémie Khiat (directeur de la comédie, N-1 de Maxime Saada), une connaissance personnelle. Pascal Caucheteux (Why Not Productions) a aussi pensé à un contact pour moi."},
  {n:"RMC BFM",s:"c",ref:1,p:3,a:4,why:"Info et sport, nouveau propriétaire CMA CGM qui réunit aussi Brut.",ang:"Home personnalisée pour le sport et l'info.",door:"Client Theodo (logo sur le site)."},
  {n:"Brut",s:"r",ref:0,p:3,a:3,why:"Racheté par CMA CGM : synergies à construire avec RMC BFM.",ang:"Catalogue indexé et extraits pour les réseaux.",door:"Même actionnaire qu'un client Theodo."},
  {n:"Radio France",s:"p",ref:0,p:3,a:2,why:"Effort réel d'environ 20 M€ en 2026, podcasts et application à faire grandir.",ang:"Archives audio indexées et recommandation de podcasts.",door:"À construire."},
@@ -782,7 +783,17 @@ const acc=[
  {n:"Accor",s:"l",ref:1,p:4,a:3,why:"Loisirs et fidélité : personnaliser l'expérience dans l'app.",ang:"Personnalisation.",door:"Cité dans les offres Theodo."},
  {n:"PMU",s:"l",ref:1,p:3,a:4,why:"Paris en direct : vidéo, données et app au cœur du produit.",ang:"Home personnalisée et direct.",door:"Client Theodo (logo sur le site)."},
  {n:"FDJ United",s:"l",ref:0,p:3,a:2,why:"Groupe en expansion européenne après ses rachats.",ang:"App et personnalisation.",door:"À construire."},
- {n:"Compagnie des Alpes",s:"l",ref:0,p:3,a:2,why:"Parcs et stations : billetterie, prix dynamiques et app visiteurs.",ang:"Personnalisation et données de fréquentation.",door:"À construire."}
+ {n:"Compagnie des Alpes",s:"l",ref:0,p:3,a:2,why:"Parcs et stations : billetterie, prix dynamiques et app visiteurs.",ang:"Personnalisation et données de fréquentation.",door:"À construire."},
+ {n:"Asmodee",s:"e",ref:0,p:4,a:3,why:"Éditeur et distributeur de jeux de société (Catan, Dobble…), coté en Bourse depuis 2025 : e-commerce, communautés de joueurs, versions numériques des jeux.",ang:"Plateforme joueurs et catalogue de jeux enrichi par l'IA.",door:"Je connais bien le groupe, et j'y ai un contact via mon réseau."},
+ {n:"Ubisoft",s:"e",ref:0,p:3,a:2,why:"Jeu vidéo : nouvelle filiale avec Tencent en 2025, plan de réduction des coûts, IA dans la production.",ang:"Productivité par l'IA et outils internes.",door:"À construire."},
+ {n:"Disneyland Paris",s:"l",ref:0,p:4,a:2,why:"Premier site touristique d'Europe, parc agrandi en 2026 : app visiteurs, files d'attente, billetterie.",ang:"App visiteurs et prix dynamiques.",door:"À construire."},
+ {n:"Puy du Fou",s:"l",ref:0,p:2,a:3,why:"Parc et spectacles qui s'exportent à l'étranger : billetterie et expérience visiteur.",ang:"App visiteurs et billetterie.",door:"À construire."},
+ {n:"Club Med",s:"l",ref:0,p:3,a:2,why:"Montée en gamme et clientèle internationale : réservation et expérience dans l'app.",ang:"Personnalisation et assistant de réservation.",door:"À construire."},
+ {n:"Pierre & Vacances-Center Parcs",s:"l",ref:1,p:3,a:4,why:"Theodo y a livré une plateforme de données clients unifiée en 13 semaines.",ang:"Personnalisation du séjour et IA pour la réservation.",door:"Client du groupe Theodo (Data & AI)."},
+ {n:"Pathé",s:"e",ref:0,p:3,a:2,why:"Cinémas en France et en Europe : billetterie, fidélité et prix.",ang:"Recommandation de films et fidélité.",door:"À construire, via mon réseau cinéma."},
+ {n:"Universal Music France",s:"e",ref:0,p:3,a:2,why:"Catalogues musicaux, droits et IA générative : un enjeu de métadonnées.",ang:"Catalogue indexé et suivi des droits.",door:"À construire."},
+ {n:"Webedia",s:"e",ref:0,p:3,a:3,why:"Allociné, Jeuxvideo.com et créateurs de contenus : audience et pub en ligne.",ang:"Personnalisation et régie.",door:"À construire."},
+ {n:"Paris Saint-Germain",s:"r",ref:0,p:3,a:2,why:"Marque mondiale : billetterie, contenus et fans à l'international.",ang:"App fans et contenus personnalisés.",door:"À construire."}
 ];
 let segOn="all",sel=-1,cellSel=null;
 $("#lg").innerHTML=`<span><i class="ring">✓</i>Déjà client Theodo</span><span><i class="hot"></i>Cibles prioritaires</span>`;
@@ -810,7 +821,7 @@ mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){sel=+g.dat
 const renderAcc=()=>{
   drawMx();
   if(sel<0){
-    if(!cellSel){$("#det").innerHTML=`<h3>Comment lire la carte</h3><div class="intro"><p>Chaque compte est placé selon son potentiel pour la practice (de haut en bas) et la facilité d'y entrer (de gauche à droite).</p><ul><li>En haut à droite, en orange : les cibles prioritaires</li><li>En bleu avec ✓ : déjà client Theodo</li><li><b>Clique sur une case</b> pour la résumer, clique à nouveau pour revenir ici</li><li><b>Clique sur un compte</b> pour zoomer dessus : pourquoi lui, mon angle, ma porte d'entrée</li></ul></div>`}
+    if(!cellSel){$("#det").innerHTML=`<h3>Comment lire la carte</h3><div class="intro"><p>Chaque compte est placé selon son potentiel pour la practice (de haut en bas) et la facilité d'y entrer (de gauche à droite).</p><ul><li>En haut à droite, en orange : les cibles prioritaires</li><li>En bleu avec ✓ : déjà client Theodo</li><li>Le potentiel et l'accès sont mes hypothèses vues de l'extérieur, à corriger ensemble</li><li><b>Clique sur une case</b> pour la résumer, clique à nouveau pour revenir ici</li><li><b>Clique sur un compte</b> pour zoomer dessus : pourquoi lui, mon angle, ma porte d'entrée</li></ul></div>`}
     else{const [pr,ac]=cellSel;const its=acc.filter((a,i)=>show(i)&&band(a.p)===pr&&band(a.a)===ac);const lab=["faible","moyen","fort"][pr],acl=["difficile","moyen","facile"][ac];
       $("#det").innerHTML=`<h3>Potentiel ${lab}, accès ${acl}</h3><div class="intro"><p>${its.length} compte${its.length>1?"s":""}${its.length?" : "+its.map(a=>esc(a.n)).join(", "):""}.</p><p style="margin-top:8px">${pr===2&&ac>=1?"Ce sont mes cibles prioritaires : gros potentiel et une porte d'entrée déjà là.":pr===2?"Gros potentiel, mais l'accès reste à construire : c'est là que mon réseau peut aider.":ac===2?"Faciles d'accès : de bons premiers projets pour se faire des références.":"À suivre, sans y mettre d'énergie tout de suite."}</p><p style="margin-top:8px;color:var(--ink3)">Clique sur un compte pour voir son détail.</p></div>`}
     $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"à ouvrir"}</small></button>`:"").join("");
@@ -828,7 +839,7 @@ renderAcc();
 const phases=[
  {n:"Jours 1 à 30",t:"Comprendre et gagner la confiance",w:[
   {w:"Semaine 1",h:"20 entretiens et la lecture du terrain",l:["Toi, le Head of Sales, les Solution Architects et les chefs de projet TF1+, M6 et France TV","Les 10 dernières propositions commerciales et 3 appels d'offres perdus, pour comprendre pourquoi"],o:"Une page : ce que j'ai entendu, ce qui bloque"},
-  {w:"Semaine 2",h:"La carte des comptes passe dans le CRM",l:["Les 21 comptes de la proposition 2, avec pour chacun : interlocuteurs, contrats en cours, date de renouvellement, budget estimé","Les trous dans la carte : qui on ne connaît pas encore chez Canal+, Radio France ou Ligue 1+"],o:"Une carte partagée, à jour chaque semaine"},
+  {w:"Semaine 2",h:"La carte des comptes passe dans le CRM",l:["Les 31 comptes de la proposition 2, avec pour chacun : interlocuteurs, contrats en cours, date de renouvellement, budget estimé","Les trous dans la carte : qui on ne connaît pas encore chez Canal+, Radio France ou Ligue 1+"],o:"Une carte partagée, à jour chaque semaine"},
   {w:"Semaine 3",h:"Le premier comité pipeline",l:["Chaque opportunité avec son montant, sa probabilité et sa prochaine étape","30 minutes chaque lundi, avec un compte rendu de 5 lignes envoyé le jour même"],o:"Un rituel qui tient sans moi"},
   {w:"Semaine 4",h:"Deux gains rapides, puis la note de cap",l:["Le dossier TF1+ prêt à envoyer : une page chiffrée, le témoignage de Claire Basini, les visuels","La page média du site corrigée : clients affichés, texte sur les médias, témoignage","Une note de 2 pages : l'état de la practice et 3 priorités, validée avec toi"],o:"Deux livrables visibles en un mois"}]},
  {n:"Jours 31 à 60",t:"Structurer l'offre et la machine commerciale",w:[
