@@ -916,7 +916,7 @@ const renderAcc=()=>{
     return;
   }
   const a=acc[sel];
-  $("#det").innerHTML=`<h3>${esc(a.n)}</h3><div class="meta"><i class="dot" style="background:${segs[a.s][1]}"></i>${esc(segs[a.s][0])} · ${a.ref?"déjà client Theodo":"à ouvrir"} · potentiel ${a.p}/5 · accès ${a.a}/5</div>
+  $("#det").innerHTML=`<h3 style="display:flex;align-items:center;gap:10px"><i class="dot" style="background:${segs[a.s][1]};width:14px;height:14px;margin:0;flex:none"></i>${esc(a.n)}</h3><div class="meta">${esc(segShort[a.s])} · ${a.ref?"déjà client Theodo":"à ouvrir"} · potentiel ${a.p}/5 · accès ${a.a}/5</div>
   <div class="blk"><b>Pourquoi maintenant</b>${esc(a.why)}</div><div class="blk"><b>L'angle d'attaque</b>${esc(a.ang)}</div><div class="blk"><b>La porte d'entrée</b>${esc(a.door)}${a.net?`<span class="net">via mon réseau</span>`:""}</div>`;
   $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"à ouvrir"}</small></button>`:"").join("");
 };
