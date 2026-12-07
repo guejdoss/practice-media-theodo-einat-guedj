@@ -132,9 +132,14 @@ tr.us td{background:var(--or2)}
 .answers{font-size:14px;color:var(--ink3);margin:4px 0 0 58px}
 .answers b{color:var(--ink)}
 @media(max-width:600px){.answers{margin-left:0}}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 20px}
-.tab{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;color:var(--ink2);min-height:44px}
-.tab[aria-selected=true]{border-color:var(--bl);background:var(--bl);color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 20px}
+.tab{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 18px;text-align:left;font-family:inherit;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.tab:hover{border-color:var(--or);transform:translateY(-2px)}
+.tab .n{font-size:13px;font-weight:700;color:var(--or);text-transform:uppercase;letter-spacing:.04em}
+.tab .t{font-size:18px;font-weight:700;color:var(--ink);line-height:1.25}
+.tab .d{font-size:14px;line-height:1.4}
+.tab[aria-selected=true]{border-color:var(--or);background:var(--or2)}
+@media(max-width:760px){.tabs{grid-template-columns:1fr}}
 .case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
 .demo{background:var(--demo);border-radius:20px;padding:20px;color:#eaf1f8;min-height:380px;position:sticky;top:86px}
 .demo .t{font-size:13px;color:#b8cbe0;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -682,7 +687,8 @@ const profiles={
 let curCase=0,curProf="Fan de séries",timers=[];
 const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
 const tabs=$("#tabs");
-tabs.innerHTML=cases.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(c.name)}</button>`).join("");
+const SUB=["L'app s'adapte à chaque spectateur : il regarde plus, on vend plus de pub", "L'IA décrit les archives pour les retrouver, les sous-titrer et les revendre", "Les annonceurs achètent déjà la pub via des agents IA : la régie doit leur parler"];
+tabs.innerHTML=cases.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}"><span class="n">Cas ${i+1}</span><span class="t">${esc(c.name)}</span><span class="d">${esc(SUB[i])}</span></button>`).join("");
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curCase=+b.dataset.i;tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));renderCase()});
 const renderRails=()=>{
   const p=profiles[curProf].t;
