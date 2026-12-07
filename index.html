@@ -196,7 +196,7 @@ tr.us td{background:var(--or2)}
 .fb.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .lg{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px;margin:10px 0 18px;padding:12px 16px;background:var(--bg2);border-radius:12px;align-items:center}
 .lg span{display:inline-flex;align-items:center;gap:8px}
-.lg .ring{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.lg .ring{width:22px;height:16px;border-radius:999px;background:var(--bl);color:light-dark(#fff,#0f1722);font-style:normal;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
 .lg .hot{width:22px;height:14px;border-radius:4px;background:var(--or2);border:1px solid var(--or)}
 .map{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
 .mx{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(110px,auto)) 30px;gap:6px}
@@ -208,8 +208,10 @@ tr.us td{background:var(--or2)}
 .cell.hot .ct{color:var(--or)}
 .ac{border:2px solid transparent;background:var(--bg2);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center;color:var(--ink);min-height:32px}
 .cell.hot .ac{background:var(--bg)}
-.ac.ref{border-color:var(--ink)}
+.ac.ref{border-color:var(--bl);background:var(--bl)!important;color:light-dark(#fff,#0f1722);font-weight:600}
+.ac.ref .ck{font-size:12px;margin-left:2px}
 .ac.on{background:var(--or2)!important;border-color:var(--or)}
+.ac.ref.on{color:var(--ink)}
 .det{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:86px}
 .det h3{font-size:22px}
 .det .meta{font-size:14px;color:var(--ink3);margin:4px 0 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
@@ -783,7 +785,7 @@ const acc=[
  {n:"Compagnie des Alpes",s:"l",ref:0,p:3,a:2,why:"Parcs et stations : billetterie, prix dynamiques et app visiteurs.",ang:"Personnalisation et données de fréquentation.",door:"À construire."}
 ];
 let segOn="all",sel=-1,cellSel=null;
-$("#lg").innerHTML=`<span><i class="ring"></i>Déjà client Theodo</span><span><i class="hot"></i>Cibles prioritaires</span>`;
+$("#lg").innerHTML=`<span><i class="ring">✓</i>Déjà client Theodo</span><span><i class="hot"></i>Cibles prioritaires</span>`;
 const filt=$("#filt");
 filt.innerHTML=`<button class="fb on" data-s="all">Tous</button>`+Object.entries(segs).map(([k,v])=>`<button class="fb" data-s="${k}"><i class="dot" style="background:${v[1]};margin:0"></i>${esc(v[0])}</button>`).join("")+`<button class="fb" data-s="ref">Déjà clients Theodo</button>`;
 filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(!vis.includes(sel))sel=-1;renderAcc()});
@@ -798,7 +800,7 @@ const drawMx=()=>{
     [0,1,2].forEach(ac=>{
       const hot=pr===2&&ac>=1;
       const items=acc.map((a,i)=>[a,i]).filter(([a,i])=>show(i)&&band(a.p)===pr&&band(a.a)===ac);
-      o+=`<div class="cell ${hot?"hot":""} ${cellSel&&cellSel[0]===pr&&cellSel[1]===ac&&sel<0?"pick":""}" data-pr="${pr}" data-ac="${ac}" style="grid-row:${ri+1};grid-column:${ac+2}"><span class="ct" style="${hot?"":"color:var(--ink3)"}">${lab.replace("Potentiel ","Potentiel ")}, accès ${["difficile","moyen","facile"][ac]}${hot?" : cibles prioritaires":""}</span>${items.map(([a,i])=>`<button class="ac ${a.ref?"ref":""} ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[a.s][1]};margin:0"></i>${esc(a.n)}</button>`).join("")}</div>`;
+      o+=`<div class="cell ${hot?"hot":""} ${cellSel&&cellSel[0]===pr&&cellSel[1]===ac&&sel<0?"pick":""}" data-pr="${pr}" data-ac="${ac}" style="grid-row:${ri+1};grid-column:${ac+2}"><span class="ct" style="${hot?"":"color:var(--ink3)"}">${lab.replace("Potentiel ","Potentiel ")}, accès ${["difficile","moyen","facile"][ac]}${hot?" : cibles prioritaires":""}</span>${items.map(([a,i])=>`<button class="ac ${a.ref?"ref":""} ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[a.s][1]};margin:0"></i>${esc(a.n)}${a.ref?'<b class="ck">✓</b>':""}</button>`).join("")}</div>`;
     });
   });
   o+=`<div></div><div class="xl" style="grid-column:2 / span 3">Facilité d'accès →</div>`;
@@ -808,7 +810,7 @@ mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){sel=+g.dat
 const renderAcc=()=>{
   drawMx();
   if(sel<0){
-    if(!cellSel){$("#det").innerHTML=`<h3>Comment lire la carte</h3><div class="intro"><p>Chaque compte est placé selon son potentiel pour la practice (de haut en bas) et la facilité d'y entrer (de gauche à droite).</p><ul><li>En haut à droite, en orange : les cibles prioritaires</li><li>Un contour : déjà client Theodo</li><li><b>Clique sur une case</b> pour la résumer, clique à nouveau pour revenir ici</li><li><b>Clique sur un compte</b> pour zoomer dessus : pourquoi lui, mon angle, ma porte d'entrée</li></ul></div>`}
+    if(!cellSel){$("#det").innerHTML=`<h3>Comment lire la carte</h3><div class="intro"><p>Chaque compte est placé selon son potentiel pour la practice (de haut en bas) et la facilité d'y entrer (de gauche à droite).</p><ul><li>En haut à droite, en orange : les cibles prioritaires</li><li>En bleu avec ✓ : déjà client Theodo</li><li><b>Clique sur une case</b> pour la résumer, clique à nouveau pour revenir ici</li><li><b>Clique sur un compte</b> pour zoomer dessus : pourquoi lui, mon angle, ma porte d'entrée</li></ul></div>`}
     else{const [pr,ac]=cellSel;const its=acc.filter((a,i)=>show(i)&&band(a.p)===pr&&band(a.a)===ac);const lab=["faible","moyen","fort"][pr],acl=["difficile","moyen","facile"][ac];
       $("#det").innerHTML=`<h3>Potentiel ${lab}, accès ${acl}</h3><div class="intro"><p>${its.length} compte${its.length>1?"s":""}${its.length?" : "+its.map(a=>esc(a.n)).join(", "):""}.</p><p style="margin-top:8px">${pr===2&&ac>=1?"Ce sont mes cibles prioritaires : gros potentiel et une porte d'entrée déjà là.":pr===2?"Gros potentiel, mais l'accès reste à construire : c'est là que mon réseau peut aider.":ac===2?"Faciles d'accès : de bons premiers projets pour se faire des références.":"À suivre, sans y mettre d'énergie tout de suite."}</p><p style="margin-top:8px;color:var(--ink3)">Clique sur un compte pour voir son détail.</p></div>`}
     $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"à ouvrir"}</small></button>`:"").join("");
