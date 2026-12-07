@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Einat Guedj · Media, Leisure & Entertainment practice</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1420);--bg2:light-dark(#f6f7f8,#151d2b);--bg3:light-dark(#e8eef6,#1b2738);
+--ink:light-dark(#1d2939,#eef1f6);--ink2:light-dark(#4b4e5d,#b9c1cf);--ink3:light-dark(#667085,#8d97a8);
+--line:light-dark(#d9dde4,#2a3547);--or:#ff512c;--or2:light-dark(#ffe1d4,#3a1d16);--bl:light-dark(#294f73,#7fb0de);--bl2:light-dark(#d1e2f2,#1e3550);--gr:light-dark(#1c7c54,#5fd19b);--demo:#1f3a58;--demo2:#2a4a6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.6 "Poppins",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media(min-width:1600px){body{font-size:17px}}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+p,li{text-wrap:pretty}
+.in{max-width:1560px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--bg2)}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.15;text-wrap:wrap}
+h1{font-size:clamp(32px,3.6vw,54px);font-weight:700}
+h2{font-size:clamp(26px,2.6vw,40px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+.lead{font-size:clamp(16px,1.15vw,19px)}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;font-weight:600;color:var(--or)}
+.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-size:14px}
+.src{display:block;font-size:13px;color:var(--ink3);margin-top:12px;line-height:1.5}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+
+/* barre */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:31}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar .in{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.2;color:var(--ink);text-decoration:none;flex:none}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.brand b{display:block;font-weight:600}
+.brand span{display:block;font-size:12.5px;color:var(--ink3)}
+.nav{flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(14px,1.6vw,28px);font-size:14px;font-weight:500;line-height:1}
+.nav a{text-decoration:none;color:var(--ink3);white-space:nowrap;padding:8px 0}
+.nav a:hover,.nav a.cur{color:var(--or)}
+.cta{flex:none;color:#fff;background:var(--or);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;line-height:1}
+@media(max-width:1180px){.nav{display:none}.bar .in{justify-content:space-between}}
+@media(max-width:480px){.brand span{display:none}.brand div{display:none}.cta{padding:10px 14px}}
+
+/* hero : qui je suis */
+.hero .top{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,44px);align-items:center}
+.hero .ph{width:clamp(110px,12vw,180px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--or)}
+.kick{font-size:14px;font-weight:600;color:var(--or);margin-bottom:8px}
+.hero .lead{margin-top:14px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.pil{background:var(--bg2);border-radius:18px;padding:22px}
+.pil .hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pil .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--or);display:grid;place-items:center}
+.pil .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pil h3{margin:0}
+.pil ul{padding-left:18px;display:grid;gap:7px;font-size:15px}
+.pil li b{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;line-height:1;text-decoration:none;padding:12px 18px;border-radius:999px;border:2px solid var(--or);color:var(--or);background:var(--bg);min-height:44px}
+.btn.f{background:var(--or);color:#fff}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tel{font-weight:600;color:var(--ink);margin-left:4px;white-space:nowrap}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}.hero .top{grid-template-columns:1fr}}
+
+/* practice */
+.shift{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:18px;align-items:stretch;margin-top:26px}
+.col{border-radius:18px;padding:22px}
+.col.a{background:var(--bg)}
+.col.b{background:var(--or2)}
+.col h3{margin-bottom:12px}
+.col ul{list-style:none;display:grid;gap:12px}
+.col li{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:15px;border-top:1px solid var(--line);padding-top:10px}
+.col li b{color:var(--ink);font-size:14px}
+.arrow{display:grid;place-items:center}
+.arrow svg{width:56px;height:56px}
+@media(max-width:860px){.shift{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:50px}.col li{grid-template-columns:1fr;gap:2px}}
+
+/* secteur */
+.sec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.wf{background:var(--bg2);border-radius:18px;padding:22px 22px 16px}
+.wf h3{font-size:17px}
+.fig{position:relative;height:300px;margin-top:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Poppins,Arial,sans-serif;font-size:13px;fill:var(--ink2)}
+.fig text.v{font-weight:600;fill:var(--ink);font-size:14px}
+.see{display:grid;gap:14px}
+.see div{border-left:3px solid var(--or);padding-left:14px;font-size:15.5px}
+.see b{color:var(--ink);display:block;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.fg{background:var(--bg2);border-radius:14px;padding:16px}
+.fg b{display:block;font-size:clamp(24px,2.2vw,32px);color:var(--ink);font-weight:700;line-height:1.1}
+.fg span{display:block;font-size:14px;margin-top:6px}
+.fg i{display:block;font-style:normal;font-size:12.5px;color:var(--ink3);margin-top:10px}
+@media(max-width:1000px){.sec{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.figs{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:18px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-weight:600;font-size:14px}
+td:first-child{font-weight:600;color:var(--ink)}
+tr.us td{background:var(--or2)}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0;display:grid;grid-template-columns:100px 1fr;gap:10px}.stack td::before{content:attr(data-l);font-weight:600;color:var(--ink3);font-size:13px}.stack td:first-child{font-size:16px;display:block}.stack td:first-child::before{content:none}tr.us{background:var(--or2);padding-inline:10px;border-radius:12px}tr.us td{background:none}}
+
+/* enjeu */
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:26px;align-items:start}
+.needs{display:grid;gap:10px}
+.need{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 18px;font-weight:600;color:var(--ink);font-size:16px;min-height:56px;line-height:1.35;display:flex;gap:12px;align-items:center}
+.need i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:14px;color:var(--ink3)}
+.need.on{border-color:var(--or);background:var(--or2)}
+.need.on i{background:var(--or);color:#fff}
+.ans{background:var(--bg);border:2px solid var(--or);border-radius:18px;padding:24px;position:sticky;top:86px}
+.ans h3{font-size:22px;margin-bottom:8px}
+.ans .lab{font-size:13px;font-weight:600;color:var(--or);margin-top:16px;display:block}
+.ans p{font-size:15.5px}
+.ans .cap{display:inline-block;background:var(--or2);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:6px 6px 0 0}
+@media(max-width:860px){.tx{grid-template-columns:1fr}.ans{position:static}}
+
+/* propositions */
+.prop{margin-top:44px;padding-top:36px;border-top:2px solid var(--line)}
+.prop:first-of-type{border-top:0;padding-top:0}
+.ph3{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.ph3 b{flex:none;width:44px;height:44px;border-radius:12px;background:var(--or);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700}
+.ph3 h2{margin:0;font-size:clamp(22px,2vw,30px)}
+.answers{font-size:14px;color:var(--ink3);margin:4px 0 0 58px}
+.answers b{color:var(--ink)}
+@media(max-width:600px){.answers{margin-left:0}}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 20px}
+.tab{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;color:var(--ink2);min-height:44px}
+.tab[aria-selected=true]{border-color:var(--bl);background:var(--bl);color:#fff}
+.case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.demo{background:var(--demo);border-radius:20px;padding:20px;color:#eaf1f8;min-height:380px;position:sticky;top:86px}
+.demo .t{font-size:13px;color:#b8cbe0;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid #4d6c90;background:none;color:#eaf1f8;border-radius:999px;padding:7px 14px;font-size:14px;min-height:38px}
+.chip.on{background:#fff;border-color:#fff;color:var(--demo)}
+.rail{margin-bottom:16px}
+.rail p{font-size:14px;font-weight:600;margin-bottom:8px;color:#fff}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:16/11;border-radius:10px;padding:10px;font-size:14px;text-align:left;font-family:inherit;line-height:1.25;font-weight:600;color:#fff;display:flex;align-items:flex-end;animation:pop .45s both}
+.tile.ad{background:repeating-linear-gradient(135deg,#ff8a6b,#ff8a6b 8px,#ff9b80 8px,#ff9b80 16px);color:#3a160c}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.frame{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#15293f}
+.frame svg{width:100%;height:100%;display:block}
+.scan{position:absolute;top:0;bottom:0;width:3px;background:#ffb39f;box-shadow:0 0 18px #ffb39f;left:-4px}
+.scan.go{animation:scan 2.4s linear forwards}
+@keyframes scan{to{left:100%}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:80px;align-content:flex-start}
+.tg{font-size:13px;border-radius:8px;padding:4px 10px;background:var(--demo2);border:1px solid #4d6c90;animation:pop .35s both}
+.tg b{color:#ffc7b8;font-weight:600}
+.chat{display:grid;gap:10px;font-size:14px}
+.msg{border-radius:14px;padding:10px 14px;max-width:92%}
+.msg.u{background:var(--demo2);justify-self:end}
+.msg.a{background:#18314b;border:1px solid #4d6c90}
+.msg.a ul{list-style:none;display:grid;gap:6px;margin-top:6px}
+.msg.a li{animation:pop .35s both;padding-left:16px;position:relative}
+.msg.a li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:#ff9b80}
+.play{background:#fff;color:var(--demo);border:0;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;min-height:36px}
+.spec h3{font-size:22px;margin-bottom:6px}
+.spec .pb{font-size:16px;margin-bottom:14px}
+.blk{border-top:1px solid var(--line);padding:14px 0}
+.blk b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.blk ul{padding-left:18px;font-size:15px;display:grid;gap:4px}
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.weeks div{background:var(--bg3);border-radius:10px;padding:10px;font-size:14px}
+.weeks div b{font-size:13px;color:var(--bl);margin:0}
+@media(max-width:900px){.case{grid-template-columns:1fr}.demo{position:static;min-height:0}}
+@media(max-width:460px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.weeks{grid-template-columns:1fr}}
+.fit{margin-top:30px}
+.fit td,.fit th{text-align:center}
+.fit td:first-child,.fit th:first-child{text-align:left}
+.m{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--bl);vertical-align:middle}
+.m.f{background:var(--bl)}
+.m.h{background:linear-gradient(90deg,var(--bl) 50%,transparent 50%)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;margin-top:12px;align-items:center}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+
+/* comptes */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.fb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;gap:7px}
+.fb.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lg{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px;margin:10px 0 18px;padding:12px 16px;background:var(--bg2);border-radius:12px;align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.lg .ring{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.lg .hot{width:22px;height:14px;border-radius:4px;background:var(--or2);border:1px solid var(--or)}
+.map{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.mx{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(110px,auto)) 30px;gap:6px}
+.mx .yl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:600;color:var(--ink3);display:flex;align-items:center;justify-content:center}
+.mx .xl{font-size:13px;font-weight:600;color:var(--ink3);text-align:center;align-self:center}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.cell.hot{background:var(--or2);border-color:var(--or)}
+.cell .ct{width:100%;font-size:12px;font-weight:600;color:var(--ink3)}
+.cell.hot .ct{color:var(--or)}
+.ac{border:2px solid transparent;background:var(--bg2);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center;color:var(--ink);min-height:32px}
+.cell.hot .ac{background:var(--bg)}
+.ac.ref{border-color:var(--ink)}
+.ac.on{background:var(--or2)!important;border-color:var(--or)}
+.det{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:86px}
+.det h3{font-size:22px}
+.det .meta{font-size:14px;color:var(--ink3);margin:4px 0 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.det .blk:first-of-type{border-top:0}
+.list{display:none}
+@media(max-width:900px){.map{grid-template-columns:1fr}.det{position:static}}
+@media(max-width:600px){.mx{grid-template-columns:1fr;grid-template-rows:none}.mx .yl,.mx .xl{display:none}.mx .cell{grid-row:auto!important;grid-column:auto!important}}
+
+/* evenements */
+.tl{margin-top:24px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:2px solid var(--ink);font-size:13px;font-weight:600;color:var(--ink3)}
+.months span{padding:0 0 6px 6px;border-left:1px solid var(--line)}
+.lanes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-height:120px}
+.lanes>div{border-left:1px solid var(--line);padding:8px 4px;display:flex;flex-direction:column;gap:6px}
+.ev{border-radius:8px;border:0;font-size:12px;font-weight:600;color:#fff;padding:6px 7px;text-align:left;line-height:1.25;overflow-wrap:anywhere}
+.ev.p1{background:var(--or)}
+.ev.p2{background:var(--bl)}
+.ev.p3{background:var(--ink3)}
+.ev.on{outline:3px solid var(--ink);outline-offset:2px}
+.evd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.evcard{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.evcard h3{font-size:22px}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.plan h3{margin-bottom:12px;font-size:22px}
+.plan ol{padding-left:20px;display:grid;gap:10px;font-size:15px}.plan li b{display:block;color:var(--ink)}
+.plan b{color:var(--ink)}
+.evlist{display:none}
+.li{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;font-size:14px;display:flex;gap:8px;align-items:center;min-height:44px}
+.li.on{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.li small{margin-left:auto;color:var(--ink3);font-size:12.5px;white-space:nowrap}
+@media(max-width:860px){.tl{display:none}.evlist{display:grid;gap:8px;margin-top:22px}.evd{grid-template-columns:1fr}}
+
+/* idees */
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.nx{border:2px dashed var(--line);border-radius:18px;padding:22px;background:var(--bg)}
+.nx h3{margin-bottom:8px}
+.nx p{font-size:15px}
+.nx ul{font-size:15px;padding-left:18px;margin-top:8px;display:grid;gap:4px}
+@media(max-width:900px){.next{grid-template-columns:1fr}}
+
+/* 90 jours */
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.phb{border:0;border-radius:14px;padding:14px 16px;text-align:left;background:var(--bg2);color:var(--ink2);min-height:60px}
+.phb b{display:block;color:var(--ink);font-size:16px}
+.phb.on{background:var(--or);color:#fff}
+.phb.on b{color:#fff}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.wkc{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);animation:pop .35s both}
+.wkc .w{font-size:13px;font-weight:600;color:var(--bl)}
+.wkc h3{font-size:17px;margin:2px 0 8px}
+.wkc ul{padding-left:18px;font-size:15px;display:grid;gap:4px}
+.wkc .out{margin-top:10px;font-size:14px;background:var(--or2);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.j90{margin-top:16px;border:2px solid var(--bl);border-radius:16px;padding:20px 22px}
+.j90 h3{margin-bottom:10px}
+.j90 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;padding-left:18px;font-size:15px}
+@media(max-width:760px){.phs{grid-template-columns:1fr}.wk{grid-template-columns:1fr}.j90 ul{grid-template-columns:1fr}}
+
+/* fin */
+.ask{background:var(--or);color:#fff;border-radius:20px;padding:clamp(22px,3vw,40px)}
+.ask h2{color:#fff}
+.ask p{font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.opt{background:#fff;color:#1d2939;border-radius:14px;padding:16px;font-size:15px}
+.opt b{display:block;font-size:16px;margin-bottom:4px}
+.ask .acts .btn{background:#fff;border-color:#fff;color:#1d2939}
+.ask .tel{color:#fff}
+@media(max-width:760px){.opts{grid-template-columns:1fr}}
+footer{font-size:13px;color:var(--ink3)}
+footer details{margin-top:8px}
+footer summary{cursor:pointer;font-weight:600}
+footer ul{padding-left:18px;margin-top:8px;display:grid;gap:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scan{display:none}}
+
+dialog#cvd{border:0;border-radius:20px;padding:0;width:min(860px,calc(100% - 32px));max-height:calc(100vh - 32px);margin:auto;overflow:hidden;background:var(--bg)}
+dialog#cvd[open]{display:flex;flex-direction:column}
+dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
+#cvd .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#cvd .dh>div{display:flex;gap:8px;align-items:center}
+#cvd .x{border:0;background:var(--bg2);color:var(--ink);border-radius:999px;width:40px;height:40px;font-size:22px;line-height:1;cursor:pointer}
+#cvd .db{overflow:auto;padding:14px;background:var(--bg2)}
+#cvd img{display:block;width:100%;height:auto;border-radius:8px}
+.lng{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lng a{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;text-decoration:none;color:var(--ink3);line-height:1}
+.lng a.on{background:var(--ink);color:var(--bg)}
+.why{margin:4px 0 14px;padding:10px 14px;border-radius:12px;background:#16304b;border:1px solid #4d6c90;font-size:14px;min-height:46px;color:#eaf1f8}
+.why b{color:#ffc7b8}
+.tile{cursor:pointer;border:2px solid transparent}
+.tile.sel{border-color:#fff}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fr{border-radius:10px;overflow:hidden;background:#15293f;position:relative;border:2px solid transparent;transition:border-color .2s}
+.fr.on{border-color:#ffb39f}
+.fr svg{display:block;width:100%;height:auto}
+.fr small{display:block;font-size:12px;padding:6px 8px;color:#b8cbe0;min-height:44px;line-height:1.3}
+.fr small b{color:#fff;display:block}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.cols3>div{background:#18314b;border-radius:12px;padding:10px;min-height:150px}
+.cols3 h4{font-size:13px;color:#fff;margin-bottom:8px}
+.cols3 .tg{display:block;margin-bottom:6px}
+.cnt{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#b8cbe0}
+.cnt b{font-size:22px;color:#fff}
+.who2{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:12px}
+.who2 div{background:#18314b;border:1px solid #4d6c90;border-radius:12px;padding:10px;font-size:13px}
+.who2 div b{display:block;color:#fff;font-size:14px}
+.who2 span{font-size:20px;color:#ffb39f}
+.msg .lb{display:block;font-size:12px;color:#ffc7b8;font-weight:600;margin-bottom:2px}
+.res{margin-top:12px;border-radius:12px;padding:10px 14px;background:#ff8a6b;color:#3a160c;font-weight:600;font-size:14px;animation:pop .4s both}
+.plan li{list-style:none}
+.plan ol{padding-left:0}
+.pl{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink2);cursor:pointer}
+.pl:hover,.pl.on{border-color:var(--or)}
+.pl b{display:block;color:var(--ink)}
+.evcard .kk{font-size:13px;font-weight:600;color:var(--or);margin-bottom:4px}
+@media(max-width:600px){.film{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:1fr}.who2{grid-template-columns:1fr}.who2 span{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="brand" href="#moi"><img src="einat.jpg" alt=""><div><b>Einat Guedj</b><span>Media, Leisure & Entertainment practice</span></div></a>
+  <nav class="nav" id="nav"><a href="#moi">Who I am</a><a href="#practice">The practice</a><a href="#secteur">The sector</a><a href="#enjeu">The challenge</a><a href="#propositions">My 3 proposals</a><a href="#ensuite">Next time</a><a href="#jours">My 90 days</a></nav>
+  <span class="lng"><a href="index.html">FR</a><a class="on" href="en.html">EN</a></span>
+  <a class="cta" href="#contact">Contact me</a>
+</div></header>
+
+<section class="band hero" id="moi"><div class="in">
+  <div class="top">
+    <img class="ph" src="einat.jpg" alt="Einat Guedj">
+    <div>
+      <div class="kick">For my coffee with Alice Mathieu, 7 December 2026</div>
+      <h1>Einat Guedj : business, AI and a passion for media</h1>
+      <p class="lead">5 years moving complex projects forward for executive teams. Then I went on film sets, and I build things myself with AI. Theodo's Media, Leisure & Entertainment practice sits where these three meet.</p>
+    </div>
+  </div>
+  <div class="pillars">
+    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>My past experience</h3></div><ul>
+      <li><b>3 years at Onepoint</b>, operational strategy consulting for executive teams</li>
+      <li><b>12 % lower costs</b> across a whole entity of a large insurer</li>
+      <li><b>An online bank launched</b> with more than 100 people coordinated</li>
+      <li><b>A CEO supported</b> in his first months in the role</li>
+      <li><b>2 years at Bpifrance</b> : more than 20 structured financings, more than 100 guarantees</li>
+    </ul></div>
+    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>My appetite for AI</h3></div><ul>
+      <li><b>A series recommendation app</b>, designed and built on my own</li>
+      <li><b>Websites for small businesses</b>, coded and put online end to end, with booking</li>
+      <li><b>AI agents</b> connected to my tools (calendar, email, Notion) that run my processes</li>
+      <li><b>An Instagram account</b> that posts on its own</li>
+      <li><b>Claude and Notion training</b> for teams and freelancers</li>
+    </ul></div>
+    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 6l2 4M12 6l2 4M17 6l2 4"/></svg></div><h3>My passion for entertainment</h3></div><ul>
+      <li><b>Production with Facteur Humain</b> (Michael Zaluski) : Lenaïg's music video « Plus rien à offrir », directed by Amall Thami, shot in one day ; a photo shoot with Young Thug ; a collaboration with Schott</li>
+      <li><b>People I have met, and projects under discussion</b> : Pascal Caucheteux (Why Not Productions), Serge Hayat (Cinémage, Federation Studios), Nicolas Lhermitte (Iconoclast), Noor Sadar and Antoine Viargues (White Lion Films, Mediawan)</li>
+      <li><b>Artists</b> : the young directors of Facteur Humain, actress Mélissa Guers (The Girl with a Bracelet, César nominee)</li>
+      <li><b>Channels</b> : Muriel (France Télévisions) ; member of the MediaClub</li>
+    </ul></div>
+  </div>
+  <div class="acts">
+    <button class="btn f" type="button" data-cv><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>My CV</button>
+    <a class="btn" href="tel:+33631350982"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+    <a class="btn" href="https://wa.me/33631350982"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/></svg>WhatsApp</a>
+    <a class="btn" href="sms:+33631350982"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Text</a>
+    <span class="tel">06 31 35 09 82</span>
+  </div>
+</div></section>
+
+<section class="band alt" id="practice"><div class="in">
+  <div class="step"><b>1</b>The practice</div>
+  <h2>What I understand of the practice, and my questions for tomorrow</h2>
+  <p class="lead">I see it from the outside : on the left, what I understand of what it does ; on the right, questions rather than certainties. This is what I would like to test with you.</p>
+  <div class="shift">
+    <div class="col a"><h3>What I understand</h3><ul>
+      <li><b>What it sells</b><span>Apps and streaming platforms on every screen : mobile, web, connected TV</span></li>
+      <li><b>To whom</b><span>Mostly to tech and digital departments</span></li>
+      <li><b>Its flagship case</b><span>TF1+ : 13 platforms in less than 6 months</span></li>
+      <li><b>Its clients</b><span>TF1, M6, France TV, RMC BFM, PMU, Pass Culture (shown on theodo.com)</span></li>
+    </ul></div>
+    <div class="arrow"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#ff512c"/><path d="M18 28h20M31 21l7 7-7 7" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="col b"><h3>My questions for tomorrow</h3><ul>
+      <li><b>What it sells</b><span>Also sell data, AI and consulting, with a measured business result ?</span></li>
+      <li><b>To whom</b><span>Also talk to CEOs, revenue heads and ad sales houses ?</span></li>
+      <li><b>Its proof</b><span>Short 12-week AI pilots to convince ?</span></li>
+      <li><b>Its clients</b><span>Open Canal+, Radio France, Mediawan or Ligue 1+ ?</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="secteur"><div class="in">
+  <div class="step"><b>2</b>The sector</div>
+  <h2>How I see the sector : historical revenues are eroding, value is moving to platforms and data</h2>
+  <div class="sec">
+    <div class="wf">
+      <h3>One example among others, the leader : TF1 lost €203M of linear ad revenue in 3 years, digital only made up 108</h3>
+      <span class="src" style="margin-top:6px">TF1 group ad revenue, 2022 to 2025, in €M. Axis starts at €1,200M.</span>
+      <div class="fig" id="wf"></div>
+      <span class="src">Source : Fondation Jean-Jaurès, 10/06/2026</span>
+    </div>
+    <div class="see">
+      <div><b>A model wearing out</b>Linear audiences are falling for every channel, and streaming only makes up part of the lost ad revenue. Channels must live off their platforms.</div>
+      <div><b>Groups coming together</b>Canal+ with MultiChoice, CMA CGM with RMC BFM and Brut, a possible TF1 and M6 tie-up. Each merger opens platform and data projects.</div>
+      <div><b>A public sector that must do more with less</b>-€167.8M over 2026-2028. It will buy proven efficiency, not big programmes.</div>
+      <div><b>Subscribers making choices</b>€41 a month in 2026 versus €49 in 2025 : personalisation and free ad-supported offers become vital.</div>
+      <div><b>Ads sold through AI agents</b>From 2027, ad sales houses open buying in natural language and agent to agent.</div>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="fg"><b>6M</b><span>streamers on france.tv in May 2026 (+36 %), 5.7M on TF1+ (+50 %)</span><i>Jean-Jaurès, 06/2026</i></div>
+    <div class="fg"><b>€80M</b><span>of savings at M6 by 2030, with AI as a lever</span><i>Telesatellite, 02/2026</i></div>
+    <div class="fg"><b>€41</b><span>of subscriptions per month per household in 2026, versus €49 in 2025</span><i>Jean-Jaurès, 06/2026</i></div>
+    <div class="fg"><b>~9 %</b><span>of voluntary SVOD cancellations each month</span><i>Jean-Jaurès, 06/2026</i></div>
+    <div class="fg"><b>+40 %</b><span>more digital ad inventory planned by Canal+ in 2027</span><i>Open Garden, 09/2026</i></div>
+    <div class="fg"><b>-11 %</b><span>linear ads at TF1, the leader, in Q1 2026, with a 2.8 % margin</span><i>Jean-Jaurès, 06/2026</i></div>
+    <div class="fg"><b>-€167.8M</b><span>for public broadcasting over 2026-2028, including -€65M for France TV in 2026</span><i>French Senate, 2026 budget opinion</i></div>
+  </div>
+  <h3 style="margin-top:40px;font-size:22px">Against the competition, Theodo can be the one that goes from framing to production</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Player</th><th>What it sells</th><th>Its strength</th><th>Its limit</th></tr></thead>
+    <tbody>
+      <tr><td>BearingPoint, Media, Culture & Entertainment</td><td data-l="Sells">Consulting : editorial projects, subscription offers, ad sales, ticketing, cost plans</td><td data-l="Strength">Access to executive committees, around thirty specialised consultants</td><td data-l="Limit">Does not build : the recommendation stays on slides</td></tr>
+      <tr><td>Big Four and large firms</td><td data-l="Sells">Platform strategy and transformation</td><td data-l="Strength">Brand and relationships with CEOs</td><td data-l="Limit">Expensive, often subcontract delivery</td></tr>
+      <tr><td>Large integrators</td><td data-l="Sells">Build and run at scale</td><td data-l="Strength">Capacity and framework contracts</td><td data-l="Limit">Heavy and slow</td></tr>
+      <tr class="us"><td>Theodo, Media, Leisure & Entertainment practice</td><td data-l="Sells">From framing to production : apps, TV, data, AI</td><td data-l="Strength">References like TF1+, the Lean Tech method, the group's Data & AI team</td><td data-l="Limit">My question : is it seen as the CIO's partner more than the CEO's ?</td></tr>
+    </tbody>
+  </table></div>
+  <span class="src">Sources : Fondation Jean-Jaurès (06/2026), French Senate (2026 budget opinion), Open Garden (09/2026), Telesatellite (02/2026), BearingPoint France offers</span>
+</div></section>
+
+<section class="band alt" id="enjeu"><div class="in">
+  <div class="step"><b>3</b>The challenge</div>
+  <h2>How does the practice become the partner of media CEOs ?</h2>
+  <p class="lead">The window is rare : groups must cut costs and put AI into production at the same time. To seize it, I see 4 questions to settle. Here is how I frame them, and my first proposal for each.</p>
+  <div class="tx">
+    <div class="needs" id="needs"></div>
+    <div class="ans" id="ans"></div>
+  </div>
+</div></section>
+
+<section class="band" id="propositions"><div class="in">
+  <div class="step"><b>4</b>My 3 proposals</div>
+  <h2>To answer them, 3 proposals already under construction</h2>
+  <p class="lead">An AI offer to sell to CEOs, the accounts to open first, and the events where the sector's leaders meet.</p>
+
+  <div class="prop" id="ia">
+    <div class="ph3"><b>1</b><h2>An AI offer to sell to CEOs : 3 use cases</h2></div>
+    <p class="answers">Answers questions <b>1</b> and <b>2</b> of the challenge. Each case targets a precise constraint and goes into production in 12 weeks. The demos are illustrations.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="case">
+      <div class="demo" id="demo"></div>
+      <div class="spec" id="spec"></div>
+    </div>
+    <div class="fit scroll">
+      <h3>Which case for which client</h3>
+      <table id="fit"><thead><tr><th>Type of client</th><th>Personalised home</th><th>Indexed catalogue</th><th>Ad sales ready for AI agents</th></tr></thead><tbody></tbody></table>
+      <div class="legend"><span><i class="m f"></i>Priority</span><span><i class="m h"></i>Useful</span><span><i class="m"></i>Secondary</span></div>
+    </div>
+  </div>
+
+  <div class="prop" id="comptes">
+    <div class="ph3"><b>2</b><h2>The 21 accounts to open first</h2></div>
+    <p class="answers">Answers question <b>3</b> of the challenge. Pick an account to see why now, the angle and my way in.</p>
+    <div class="filt" id="filt"></div>
+    <div class="lg" id="lg"></div>
+    <div class="map">
+      <div class="mx" id="mx"></div>
+      <div class="det" id="det"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <span class="src">Theodo clients : shown on theodo.com or named in its job offers. Potential and ease of access : my estimate.</span>
+  </div>
+
+  <div class="prop" id="events">
+    <div class="ph3"><b>3</b><h2>The 2027 events where the sector's leaders meet</h2></div>
+    <p class="answers">Answers question <b>4</b> of the challenge. Pick an event to see why to go and with whom.</p>
+    <div class="tl" id="tl"><div class="months" id="months"></div><div class="lanes" id="lanes"></div></div>
+    <div class="evlist" id="evlist"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--or)"></i>Must go</span><span><i class="dot" style="background:var(--bl)"></i>Useful</span><span><i class="dot" style="background:var(--ink3)"></i>If the calendar allows</span></div>
+    <div class="evd">
+      <div class="evcard" id="evcard"></div>
+      <div class="plan">
+        <div class="kk" style="font-size:13px;font-weight:600;color:var(--or);margin-bottom:4px">Click a step to see the event</div><h3>The plan I would propose</h3>
+        <ol id="evplan"></ol>
+      </div>
+    </div>
+    <span class="src" id="evsrc">Dates : official event websites and the Mediakwest, The Media Leader, UDECAM and Assises du journalisme calendars, read on 07/12/2026. Médias en Seine : 2027 date not published yet.</span>
+  </div>
+</div></section>
+
+<section class="band alt" id="ensuite"><div class="in">
+  <div class="step"><b>5</b>Next time</div>
+  <h2>3 other ideas for next time</h2>
+  <div class="next">
+    <div class="nx"><h3>Run the pipeline and the tenders</h3><ul><li>A weekly dashboard : accounts, opportunities, tenders, pricing, pitches</li><li>A 30-minute ritual every Monday</li><li>My Onepoint reflex : frame, compare options, decide in committee</li></ul></div>
+    <div class="nx"><h3>Look at the Media page through a client's eyes</h3><p>3 points already spotted on theodo.com :</p><ul><li>the clients block shows « No items found »</li><li>the Replatforming text talks about e-commerce, not media</li><li>the TF1 testimonial photo has a wrong alt text</li></ul></div>
+    <div class="nx"><h3>A media watch for the team</h3><ul><li>1 page a month : deals, appointments, tenders, group budgets</li><li>The signals that announce a project at a target account</li><li>What I bring from my production network</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="jours"><div class="in">
+  <div class="step"><b>6</b>My 90 days</div>
+  <h2>My first 90 days, week by week</h2>
+  <p class="lead">A draft, to adjust after listening to you, as a freelancer or in a role. If I start in early January, day 80 falls during Séries Mania.</p>
+  <div class="phs" id="ph"></div>
+  <div class="wk" id="wk"></div>
+  <div class="j90"><h3>What we measure on day 90</h3><ul>
+    <li>Meetings won with CEOs and revenue heads</li>
+    <li>Pipeline created, in euros</li>
+    <li>Response time on tenders</li>
+    <li>At least one AI pilot proposed to a client</li>
+    <li>The plan for the next 6 months, agreed with you</li>
+    <li>Figures-based goals set together on day 30</li>
+  </ul></div>
+</div></section>
+
+<section class="band" id="contact" style="padding-top:0"><div class="in">
+  <div class="ask">
+    <h2>Working together : 3 ways to start</h2>
+    <p>I am looking to join the practice full time. To start fast, I see 3 options.</p>
+    <div class="opts">
+      <div class="opt"><b>1. A 4 to 6-week freelance mission</b>Full time, on a precise deliverable : the AI offer, the accounts in the CRM or the 2027 events plan. The simplest way for both of us to try.</div>
+      <div class="opt"><b>2. An open role in the practice</b>Key Account Manager Media & Entertainment, or another team need you see for me.</div>
+      <div class="opt"><b>3. A role we create together</b>Based on the practice's needs, for example Chief of Staff : pipeline, tenders, client meetings, events.</div>
+    </div>
+    <div class="acts">
+      <a class="btn" href="tel:+33631350982">Call</a><a class="btn" href="https://wa.me/33631350982">WhatsApp</a><a class="btn" href="sms:+33631350982">Text</a><button class="btn" type="button" data-cv>My CV</button><a class="btn" href="https://guejdoss.github.io/formations-claude/contact.html">My AI projects</a>
+      <span class="tel">06 31 35 09 82</span>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="in">
+  Personal page by Einat Guedj, prepared for a conversation. This is not an official Theodo page. Figures come from public sources.
+  <details><summary>Sources</summary><ul>
+    <li>Theodo : Media page, TF1+ case, Data and Artificial Intelligence pages (theodo.com)</li>
+    <li>Fondation Jean-Jaurès, « Consolidation choisie ou concentration subie ? », 10/06/2026</li>
+    <li>Open Garden, « CGV 2027 », 22/09/2026 ; Audiovisuel Broadcast Actu, « CGV 2026 », 15/01/2026</li>
+    <li>French Senate, opinion no. 144 (2025-2026), public broadcasting</li>
+    <li>Telesatellite, M6 savings plan, 17/02/2026</li>
+    <li>Journal du Net and LeMagIT, AI at France Télévisions, 2025 ; Ozap, France TV reorganisation, 16/01/2026</li>
+    <li>Univers Freebox, Canal+ with Google Cloud and OpenAI, 11/03/2026</li>
+    <li>BearingPoint France, Media, Culture & Entertainment offers</li>
+    <li>Mediakwest (calendar), Séries Mania, Palais des Festivals (MIPCOM), SATIS, Stratégies</li>
+  </ul></details>
+</div></footer>
+<dialog id="cvd" aria-label="Einat Guedj's CV"><div class="dh"><b>My CV</b><div><a class="btn f" href="cv-einat-guedj-en.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download</a><button class="x" type="button" aria-label="Close" data-close>×</button></div></div><div class="db"><img src="apercu-cv-en.jpg" alt="Einat Guedj's CV" width="1242" height="1755" loading="lazy"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+
+/* hero waterfall */
+const wfBox=$("#wf");
+const steps=[{l:"Linear ads 2022",v:1579,t:"base"},{l:"Linear decline",v:-203,t:"neg"},{l:"Digital growth",v:108,t:"pos"},{l:"Net gap",v:-95,t:"net"}];
+const drawWf=()=>{
+  const W=wfBox.clientWidth,H=wfBox.clientHeight,ml=8,mr=8,mt=26,mb=44;
+  const lo=1200,hi=1620,y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+  const n=steps.length,bw=(W-ml-mr)/n*0.62,gap=(W-ml-mr)/n;
+  let run=0,out="";
+  steps.forEach((s,i)=>{
+    let a,b,c;
+    if(s.t==="base"){a=lo;b=s.v;run=s.v;c="var(--bl)"}
+    else if(s.t==="net"){a=run;b=1579;c="transparent"}
+    else{a=run;b=run+s.v;run=b;c=s.t==="neg"?"var(--or)":"var(--gr)"}
+    const x=ml+i*gap+(gap-bw)/2,top=y(Math.max(a,b)),h=Math.max(2,Math.abs(y(a)-y(b)));
+    if(s.t==="net"){
+      out+=`<rect x="${x}" y="${y(1579)}" width="${bw}" height="${y(run)-y(1579)}" fill="none" stroke="var(--or)" stroke-width="2" stroke-dasharray="5 4" rx="4"/>`;
+      out+=`<text class="v" x="${x+bw/2}" y="${y(1579)-8}" text-anchor="middle">-95</text>`;
+    }else{
+      out+=`<rect x="${x}" y="${top}" width="${bw}" height="${h}" fill="${c}" rx="4"><animate attributeName="height" from="0" to="${h}" dur=".7s" begin="${i*.25}s" fill="freeze"/></rect>`;
+      const lab=s.t==="base"?"1 579":(s.v>0?"+":"")+s.v;
+      out+=`<text class="v" x="${x+bw/2}" y="${top-8}" text-anchor="middle">${lab}</text>`;
+    }
+    if(i<n-1&&s.t!=="net"){const nx=ml+(i+1)*gap+(gap-bw)/2;out+=`<line x1="${x+bw}" x2="${nx}" y1="${y(run)}" y2="${y(run)}" stroke="var(--ink3)" stroke-dasharray="3 3"/>`}
+    const words=s.l.split(" "),half=Math.ceil(words.length/2);
+    const short=W<420;
+    const l1=short?words.slice(0,half).join(" "):s.l,l2=short?words.slice(half).join(" "):"";
+    out+=`<text x="${x+bw/2}" y="${H-mb+20}" text-anchor="middle" style="font-size:${short?12:13}px">${esc(l1)}</text>`;
+    if(l2)out+=`<text x="${x+bw/2}" y="${H-mb+35}" text-anchor="middle" style="font-size:12px">${esc(l2)}</text>`;
+  });
+  out+=`<line x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}" stroke="var(--line)"/>`;
+  wfBox.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="TF1 linear ads : €1,579M in 2022, minus 203, plus 108 from digital, net gap minus 95">${out}</svg>`;
+};
+const roWf=new ResizeObserver(drawWf);roWf.observe(wfBox);
+
+/* problematique */
+const needs=[
+ {q:"Sell to the CIO or to the CEO ?",t:"Theodo builds apps and streaming platforms for channels. But the budgets that matter in 2027, costs, ad sales and AI, are decided by executive committees, often with consulting firms.",h:"Come in through a business result, not a technology",r:"Each offer is sold with a P&L indicator : ad revenue, churn, cost per hour of content. The CIO stays an ally, but the sponsor is the revenue head or the CEO.",caps:["Proposal 1 : ad sales ready for AI agents","A consulting and build pair"]},
+ {q:"How to sell AI to clients cutting their budgets ?",t:"M6 targets €80M of savings, France TV must find €146M of effort in 2026, TF1 is at a 2.8 % margin. Big transformation programmes are frozen.",h:"Short pilots, paid for by their own savings",r:"A 12-week pilot with a figures-based goal, then scaling funded by the gain. AI comes in as a lever of the savings plan, not as one more cost.",caps:["Proposal 1 : the indexed catalogue","12-week pilots"]},
+ {q:"Grow current clients or open new logos ?",t:"TF1, M6, France TV, RMC BFM and PMU already know Theodo. Canal+, Radio France, Arte or Ligue 1+ are to be won, and consolidation will reshuffle the cards.",h:"Grow first, then follow the mergers",r:"Selling Data and AI to current Apps clients is the shortest cycle. Then each merger (CMA CGM with RMC BFM and Brut, Canal+ with MultiChoice) creates a platform project to win.",caps:["Proposal 2 : the accounts to open"]},
+ {q:"How to get known by the sector's leaders ?",t:"The milieu is small and closed. Decisions are made between people who know each other, at Séries Mania, Cannes or MIPCOM, rarely in response to a tender.",h:"Be where the sector meets, with a client who speaks",r:"3 events a year and an in-house format, with TF1+ as the client reference. And a network that knows producers, studios and channels to open doors.",caps:["Proposal 3 : the 2027 events","My media network"]}
+];
+let nSel=0;
+const renderNeeds=()=>{
+  $("#needs").innerHTML=needs.map((x,i)=>`<button class="need ${i===nSel?"on":""}" data-i="${i}"><i>${i+1}</i>${esc(x.q)}</button>`).join("");
+  const x=needs[nSel];
+  $("#ans").innerHTML=`<span class="lab" style="margin-top:0">The tension</span><p>${esc(x.t)}</p><span class="lab">My proposal</span><h3>${esc(x.h)}</h3><p>${esc(x.r)}</p><div style="margin-top:12px">${x.caps.map(c=>`<span class="cap">${esc(c)}</span>`).join("")}</div>`;
+};
+$("#needs").addEventListener("click",e=>{const b=e.target.closest(".need");if(b){nSel=+b.dataset.i;renderNeeds()}});
+renderNeeds();
+
+/* livrable 1 */
+const cases=[
+ {k:"A",name:"A personalised home",title:"A personalised home that grows ad inventory",pb:"Free ad-supported viewing is becoming the dominant model, and every extra minute watched creates ad slots. On TF1+, time spent doubled and ad revenue grew 40 %.",
+  build:["Recommendation engine with editorial guardrails (highlights, rights, young audiences)","Home rails rebuilt by profile and time of day","Conversational search : « a short crime drama tonight »","A/B tests plugged into ad sales indicators"],
+  weeks:[["Weeks 1 to 3","Data, framing with the editorial team, choice of a pilot rail"],["Weeks 4 to 8","Model, app integration, guardrails"],["Weeks 9 to 12","A/B test on part of the audience, then decision"]],
+  kpi:["Time spent per session","Click rate on rails","Ad slots served per visit","Churn on paid offers"],
+  who:"TF1+, M6+, france.tv, RMC BFM Play, Ligue 1+, Pass Culture",
+  proof:"TF1+ in media, and Carrefour's recommendation engine in the group (+7.5 % revenue in 9 weeks) : the same mechanics, applied to programmes. I built a series recommendation app myself."},
+ {k:"B",name:"A catalogue indexed by AI",title:"A metadata factory : archives, subtitles and audio description",pb:"Catalogues are worth gold but poorly described. From 2027, TF1 Pub requires subtitles and audio description on campaigns, and France TV has already extended its live subtitling thanks to AI.",
+  build:["Automatic video indexing : topics, places, eras, scenes, rights","Transcription and subtitling, audio description generated then validated by a human","Search in rushes and archives for newsrooms","Ready-to-publish clips for FAST channels and social media"],
+  weeks:[["Weeks 1 to 3","Catalogue sample, quality rules, choice of a pilot genre"],["Weeks 4 to 8","Indexing pipeline, human validation interface"],["Weeks 9 to 12","1,000 hours indexed, cost and quality measured"]],
+  kpi:["Cost per indexed hour","Share of the catalogue usable","Time to publish subtitles","Revenue from FAST channels and catalogue sales"],
+  who:"France TV, INA, Radio France, Arte, Mediawan, Banijay, Canal+",
+  proof:"The generative AI assistant delivered in 12 weeks in Korner's content tool shows the group can do it. Key guardrail at France TV : human validation, no automatic summaries, to plan from week one."},
+ {k:"C",name:"Ad sales ready for AI agents",title:"Ad sales ready for ad buying by AI agents",pb:"In 2027, advertisers buy in natural language and their agents talk to the ad sales houses' agents (TF1 IA Autopilot, M6 Agents, Canal+'s seller agent). An ad sales house without an agent becomes invisible.",
+  build:["Seller agent : brief in natural language, media plan and quote in minutes","Inventory and price APIs readable by buyer agents","Data targeting with retail partners, attention measurement","Copilot for sales teams : proposals and campaign reports"],
+  weeks:[["Weeks 1 to 3","Current buying journey, pricing rules, choice of a pilot offer"],["Weeks 4 to 8","Agent on the pilot offer, connected to inventory"],["Weeks 9 to 12","10 test advertisers, time and conversion measured"]],
+  kpi:["Time from brief to proposal","Conversion rate","Share of revenue in self-service","Average SME basket"],
+  who:"TF1 Pub, M6 Unlimited, FranceTV Publicité, Canal+ Brand Solutions, radio and press ad sales",
+  proof:"The project is played with the revenue team, not only the CIO. It is the way into executive committees."}
+];
+const profiles={
+ "Series fan":[["Resume : episode 6","#294f73"],["Sunday crime drama","#5b3a8c"],["Series-targeted ad","ad"],["New saga","#1c7c54"],["Short comedy","#8c5a3a"],["Most watched","#346795"],["Targeted ad","ad"],["Mini-series","#3a6c8c"]],
+ "Sports fan":[["Live : multiplex","#1c7c54"],["3-min highlights","#294f73"],["Sports ad","ad"],["Pre-match","#346795"],["Goals of the week","#2d6a4f"],["Football talk","#5b3a8c"],["Targeted ad","ad"],["Sports doc","#8c5a3a"]],
+ "Family viewing":[["Cartoon","#c2410c"],["Family game show","#294f73"],["Family ad","ad"],["Evening film","#5b3a8c"],["Animal doc","#1c7c54"],["Cooking show","#8c5a3a"],["Targeted ad","ad"],["Entertainment show","#346795"]]
+};
+let curCase=0,curProf="Series fan",timers=[];
+const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+const tabs=$("#tabs");
+tabs.innerHTML=cases.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(c.name)}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curCase=+b.dataset.i;tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));renderCase()});
+const renderRails=()=>{
+  const p=profiles[curProf];
+  const tiles=(a,o)=>a.map((t,i)=>`<button type="button" class="tile ${t[1]==="ad"?"ad":""}" data-t="${i+o}" style="${t[1]==="ad"?"":"background:"+t[1]};animation-delay:${i*60}ms">${esc(t[0])}</button>`).join("");
+  return `<div class="rail"><p>For you</p><div class="row">${tiles(p.slice(0,4),0)}</div></div><div class="rail"><p>Because you liked</p><div class="row">${tiles(p.slice(4),4)}</div></div>`;
+};
+const renderDemo=()=>{
+  clearT();
+  const d=$("#demo"),c=cases[curCase];
+  if(c.k==="A"){
+    d.innerHTML=`<div class="t"><span>Demo : pick a profile, the home rebuilds itself. Click a tile to see why it is there.</span></div><div class="chips">${Object.keys(profiles).map(p=>`<button class="chip ${p===curProf?"on":""}" data-p="${esc(p)}">${esc(p)}</button>`).join("")}</div><div class="why" id="why"></div><div id="rails">${renderRails()}</div>`;
+    const theme={"Series fan":"watches series in the evening, several episodes in a row","Sports fan":"watches live sport and short highlights","Family viewing":"watches as a family, in the early evening, shows for everyone"};
+    const why=i=>{const t=profiles[curProf][i];$("#why").innerHTML=t[1]==="ad"?`<b>Ad slot.</b> Placed where attention is highest, and sold at a higher price to the advertiser because the audience is targeted : « ${esc(curProf.toLowerCase())} ».`:i<4?`<b>${esc(t[0])}.</b> Recommended because this profile ${esc(theme[curProf])}. The editorial team stays in control : highlights, rights, protection of younger viewers.`:`<b>${esc(t[0])}.</b> Suggested because this profile liked a similar show : same genre, same length, same time of day.`;$("#rails").querySelectorAll(".tile").forEach(x=>x.classList.toggle("sel",+x.dataset.t===i))};
+    $("#rails").onclick=e=>{const b=e.target.closest(".tile");if(b)why(+b.dataset.t)};
+    d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{curProf=b.dataset.p;d.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));$("#rails").innerHTML=renderRails();why(2)});
+    why(2);
+  }else if(c.k==="B"){
+    const sc=(bg,a,b)=>`<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="${bg}"/>${a}${b}</svg>`;
+    const frames=[["00:00","News studio",sc("#1b2a3d",'<rect x="12" y="18" width="60" height="40" rx="3" fill="#294f73"/><circle cx="112" cy="40" r="12" fill="#e3b8a0"/>','<rect x="96" y="52" width="32" height="30" rx="9" fill="#ff512c"/><rect x="0" y="66" width="160" height="24" fill="#22324a"/>')],["01:12","Report on a farm",sc("#8fb8d8",'<rect y="55" width="160" height="35" fill="#4f7d3a"/><rect x="20" y="32" width="40" height="28" fill="#8c3a2a"/><path d="M18 32l22-14 22 14z" fill="#5b2a20"/>','<circle cx="120" cy="58" r="8" fill="#f5f0e6"/><rect x="108" y="58" width="26" height="10" rx="4" fill="#f5f0e6"/>')],["02:40","Interview with a farmer",sc("#6f8f5a",'<circle cx="80" cy="36" r="14" fill="#d9a88a"/><rect x="60" y="50" width="40" height="40" rx="10" fill="#2f5d8a"/>','<rect x="96" y="40" width="6" height="22" fill="#222"/><rect x="0" y="72" width="70" height="12" fill="#0f1722"/>')],["03:55","Back to studio, weather",sc("#1b2a3d",'<rect x="10" y="12" width="140" height="52" rx="3" fill="#2f6aa0"/><circle cx="50" cy="36" r="10" fill="#ffd166"/>','<path d="M90 40q10-14 24-4q12-2 12 10H88z" fill="#e8eef5"/><rect x="0" y="66" width="160" height="24" fill="#22324a"/>')]];
+    const groups=[["To find it",[["Date","14/03/1998"],["Genre","TV news"],["Topics","farming, weather"],["Places","Paris, a farm in Brittany"],["People","presenter, farmer (to validate)"]]],["To make it accessible",[["Subtitles","generated, 98 % validated"],["Audio description","suggested, to review"],["Languages","English version suggested"]]],["To resell it",[["Rights","worldwide, until 2030"],["Clip","45 s for social media"],["FAST channel","« The 90s »"]]]];
+    d.innerHTML=`<div class="t"><span>Demo : AI watches a 1998 archive and describes it on its own</span><button class="play" id="go">Replay</button></div>
+    <div class="film">${frames.map((f,i)=>`<div class="fr" id="fr${i}">${f[2]}<small><b>${f[0]}</b><span id="fc${i}"></span></small></div>`).join("")}</div>
+    <p style="font-size:13px;color:#b8cbe0;margin-top:12px">Without these tags, an archive cannot be found. With them, you find it, subtitle it and resell it.</p>
+    <div class="cols3">${groups.map((g,i)=>`<div><h4>${esc(g[0])}</h4><div id="gp${i}"></div></div>`).join("")}</div>
+    <div class="cnt"><span>Archive hours described (pilot goal)</span><b id="hrs">0</b></div>`;
+    const run=()=>{clearT();if(!$("#fr0"))return;frames.forEach((f,i)=>{$("#fr"+i).classList.remove("on");$("#fc"+i).textContent=""});groups.forEach((g,i)=>$("#gp"+i).innerHTML="");$("#hrs").textContent="0";
+      let t=0;frames.forEach((f,i)=>{timers.push(setTimeout(()=>{frames.forEach((x,j)=>$("#fr"+j)&&$("#fr"+j).classList.toggle("on",j===i));const c=$("#fc"+i);if(c)c.textContent=f[1]},t));t+=700});
+      groups.forEach((g,gi)=>g[1].forEach(tg=>{timers.push(setTimeout(()=>{const el=$("#gp"+gi);if(el)el.insertAdjacentHTML("beforeend",`<span class="tg"><b>${esc(tg[0])}</b> ${esc(tg[1])}</span>`)},t));t+=220}));
+      const t0=t;for(let k=1;k<=20;k++)timers.push(setTimeout(()=>{const h=$("#hrs");if(h)h.textContent=k===20?"1,000":String(k*50)},t0+k*45));
+      timers.push(setTimeout(()=>frames.forEach((x,j)=>$("#fr"+j)&&$("#fr"+j).classList.remove("on")),t0+1000))};
+    $("#go").onclick=run;run();
+  }else{
+    d.innerHTML=`<div class="t"><span>Demo : a brand's AI agent buys ads from a channel's AI agent</span><button class="play" id="go">Replay</button></div>
+    <div class="who2"><div><b>The advertiser's agent</b>A brand, or its media agency, gives it the brief</div><span>⇄</span><div><b>The ad sales agent</b>The channel's ad sales house : it knows the inventory, prices and audiences</div></div>
+    <p style="font-size:13px;color:#b8cbe0;margin-bottom:12px">Why : from 2027, brands hand part of their buying to AI agents. An ad sales house these agents cannot read no longer receives the briefs.</p><div class="chat" id="chat"></div>`;
+    const brief="Launch a plant-based yoghurt to 25-49 year olds, in March, €300k. I want reach and retail data.";
+    const lines=["Proposed mix : 55 % linear TV in prime time, 45 % streaming (app and partners)","Targeting : fresh-product buyer segments, through a retail partner","Formats : 20 s spot, 6 s short version for streaming","Subtitles and audio description included, mandatory in 2027","Measurement : reach, attention and in-store sales","Proposal and quote ready : approve, or adjust with your sales contact"];
+    const run=()=>{clearT();const ch=$("#chat");if(!ch)return;ch.innerHTML=`<div class="msg u"><span class="lb">Advertiser's agent</span><span id="ub"></span></div>`;const ub=$("#ub");let k=0;
+      const type=()=>{if(k<=brief.length){ub.textContent=brief.slice(0,k);k+=2;timers.push(setTimeout(type,18))}else{ch.insertAdjacentHTML("beforeend",`<div class="msg a"><span class="lb">Ad sales agent</span><ul id="al"></ul></div>`);lines.forEach((l,i)=>timers.push(setTimeout(()=>{const al=$("#al");if(al)al.insertAdjacentHTML("beforeend",`<li>${esc(l)}</li>`)},300+i*380)));timers.push(setTimeout(()=>{const ch2=$("#chat");if(ch2)ch2.insertAdjacentHTML("beforeend",`<div class="res">The goal : a proposal in minutes, instead of several days of back and forth</div>`)},300+lines.length*380+200))}};
+      type()};
+    $("#go").onclick=run;run();
+  }
+};
+const renderSpec=()=>{
+  const c=cases[curCase];
+  $("#spec").innerHTML=`<h3>${esc(c.title)}</h3><p class="pb">${esc(c.pb)}</p>
+  <div class="blk"><b>What we build</b><ul>${c.build.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="blk"><b>The 12-week pilot</b><div class="weeks">${c.weeks.map(w=>`<div><b>${esc(w[0])}</b>${esc(w[1])}</div>`).join("")}</div></div>
+  <div class="blk"><b>What we measure</b><ul>${c.kpi.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="blk"><b>Who to offer it to</b>${esc(c.who)}</div>
+  <div class="blk"><b>Why it can work</b>${esc(c.proof)}</div>`;
+};
+const renderCase=()=>{renderDemo();renderSpec()};
+renderCase();
+const fit=[["Private channels and ad sales",2,1,2],["Public broadcasting",1,2,0],["Streaming and audio platforms",2,1,1],["Producers and distributors",0,2,0],["Press",1,1,1],["Sport",2,1,1],["Leisure and gaming",2,0,0]];
+const mk=v=>`<span class="m ${v===2?"f":v===1?"h":""}" aria-label="${["secondary","useful","priority"][v]}"></span>`;
+$("#fit tbody").innerHTML=fit.map(r=>`<tr><td>${esc(r[0])}</td><td>${mk(r[1])}</td><td>${mk(r[2])}</td><td>${mk(r[3])}</td></tr>`).join("");
+
+/* proposition 2 */
+const segs={c:["Channels and ad sales","#ff512c"],p:["Public broadcasting","#294f73"],s:["Streaming and production","#7c3aed"],r:["Press and sport","#1c7c54"],l:["Leisure and gaming","#c2410c"]};
+const acc=[
+ {n:"TF1",s:"c",ref:1,p:5,a:5,why:"Linear ads down 11 % in Q1 2026, 2.8 % margin. TF1+ has been on Netflix since summer 2026, and IA Autopilot arrives in 2027.",ang:"Extend TF1+ : personalised home and ad sales ready for AI agents.",door:"Reference client, testimonial by Claire Basini (deputy CEO)."},
+ {n:"M6 Groupe",s:"c",ref:1,p:5,a:4,why:"€80M of savings by 2030 with AI as a lever, more than €200M targeted in streaming in 2028, M6 Agents and Ad Manager+ in January 2027.",ang:"Ad sales ready for AI agents and productivity through AI.",door:"Theodo client (logo on the website)."},
+ {n:"France Télévisions",s:"p",ref:1,p:4,a:4,why:"-€65M in 2026, the biggest reorganisation in 20 years, an AI head on the executive committee.",ang:"Indexed catalogue, subtitling and audio description.",door:"Theodo client, and Muriel (France Télévisions), who has already shared my profile."},
+ {n:"Canal+",s:"s",ref:1,p:5,a:3,why:"MultiChoice integration, a 100M subscriber goal for 2030, +40 % digital inventory planned in 2027, seller agent announced.",ang:"Universal multi-country app and ad sales ready for AI agents.",door:"Named in Theodo job offers. Pascal Caucheteux (Why Not Productions) thought of a contact at Canal+ for me."},
+ {n:"RMC BFM",s:"c",ref:1,p:3,a:4,why:"News and sport, new owner CMA CGM, which also brings in Brut.",ang:"Personalised home for sport and news.",door:"Theodo client (logo on the website)."},
+ {n:"Brut",s:"r",ref:0,p:3,a:3,why:"Bought by CMA CGM : synergies to build with RMC BFM.",ang:"Indexed catalogue and clips for social media.",door:"Same owner as a Theodo client."},
+ {n:"Radio France",s:"p",ref:0,p:3,a:2,why:"Real effort of about €20M in 2026, podcasts and app to grow.",ang:"Indexed audio archives and podcast recommendation.",door:"To build."},
+ {n:"INA",s:"p",ref:0,p:3,a:2,why:"The largest audiovisual archive, budget down €1.5M in 2026.",ang:"Metadata factory.",door:"To build."},
+ {n:"Arte",s:"p",ref:0,p:3,a:2,why:"European, multilingual channel, stable budget.",ang:"Assisted subtitling and dubbing, recommendation.",door:"To build."},
+ {n:"Ligue 1+ (LFP Media)",s:"r",ref:0,p:4,a:2,why:"The League broadcasts its own matches : subscribers, ads and clips to grow.",ang:"App on every screen and automatic clips.",door:"To build."},
+ {n:"L'Équipe",s:"r",ref:0,p:3,a:2,why:"Press, channel and digital : subscriptions and video to bring together.",ang:"Subscription personalisation.",door:"To build."},
+ {n:"Le Figaro",s:"r",ref:0,p:3,a:2,why:"Digital subscriptions and new offers to be visible in AI engines.",ang:"Personalisation and AI-readable data.",door:"To build."},
+ {n:"Mediawan",s:"s",ref:0,p:4,a:4,why:"Producers' catalogues to value and sell internationally.",ang:"Indexed catalogue and language versions.",door:"Noor Sadar and Antoine Viargues (White Lion Films, Mediawan group), met in June."},
+ {n:"Banijay",s:"s",ref:0,p:3,a:2,why:"Huge catalogue of formats to use on platforms.",ang:"Indexed catalogue.",door:"To build through my producer network."},
+ {n:"Federation Studios",s:"s",ref:0,p:3,a:4,why:"European series studio : catalogues, co-productions and international sales.",ang:"Indexed catalogue and sales tools.",door:"Serge Hayat (Cinémage, Federation Studios, ESSEC Media & Entertainment chair)."},
+ {n:"Deezer",s:"s",ref:1,p:2,a:3,why:"Recommendation at the heart of the product, but strong in-house tech teams.",ang:"Targeted support rather than a big project.",door:"Named in Theodo job offers."},
+ {n:"Pass Culture",s:"l",ref:1,p:3,a:4,why:"Cultural recommendation for young people, public budget watched closely.",ang:"Recommendation and conversational search.",door:"Theodo client."},
+ {n:"Accor",s:"l",ref:1,p:4,a:3,why:"Leisure and loyalty : personalise the in-app experience.",ang:"Personalisation.",door:"Named in Theodo job offers."},
+ {n:"PMU",s:"l",ref:1,p:3,a:4,why:"Live betting : video, data and app at the heart of the product.",ang:"Personalised home and live.",door:"Theodo client (logo on the website)."},
+ {n:"FDJ United",s:"l",ref:0,p:3,a:2,why:"Group expanding in Europe after its acquisitions.",ang:"App and personalisation.",door:"To build."},
+ {n:"Compagnie des Alpes",s:"l",ref:0,p:3,a:2,why:"Parks and resorts : ticketing, dynamic pricing and visitor app.",ang:"Personalisation and attendance data.",door:"To build."}
+];
+let segOn="all",sel=0;
+$("#lg").innerHTML=`<span><i class="ring"></i>Already a Theodo client</span><span><i class="hot"></i>Priority targets</span>`;
+const filt=$("#filt");
+filt.innerHTML=`<button class="fb on" data-s="all">All</button>`+Object.entries(segs).map(([k,v])=>`<button class="fb" data-s="${k}"><i class="dot" style="background:${v[1]};margin:0"></i>${esc(v[0])}</button>`).join("")+`<button class="fb" data-s="ref">Already Theodo clients</button>`;
+filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(vis.length&&!vis.includes(sel))sel=vis[0];renderAcc()});
+const show=i=>segOn==="all"||(segOn==="ref"?acc[i].ref:acc[i].s===segOn);
+const mx=$("#mx");
+const band=v=>v>=4?2:v===3?1:0;
+const drawMx=()=>{
+  let o="";
+  const rows=[["High potential",2],["Medium potential",1],["Low potential",0]];
+  rows.forEach(([lab,pr],ri)=>{
+    o+=`<div class="yl" style="grid-row:${ri+1}">${ri===1?"Potential →":""}</div>`;
+    [0,1,2].forEach(ac=>{
+      const hot=pr===2&&ac>=1;
+      const items=acc.map((a,i)=>[a,i]).filter(([a,i])=>show(i)&&band(a.p)===pr&&band(a.a)===ac);
+      o+=`<div class="cell ${hot?"hot":""}" style="grid-row:${ri+1};grid-column:${ac+2}"><span class="ct" style="${hot?"":"color:var(--ink3)"}">${lab}, ${["hard","medium","easy"][ac]} access${hot?" : priority targets":""}</span>${items.map(([a,i])=>`<button class="ac ${a.ref?"ref":""} ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[a.s][1]};margin:0"></i>${esc(a.n)}</button>`).join("")}</div>`;
+    });
+  });
+  o+=`<div></div><div class="xl" style="grid-column:2 / span 3">Ease of access →</div>`;
+  mx.innerHTML=o;
+};
+mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){sel=+g.dataset.i;renderAcc()}});
+const renderAcc=()=>{
+  drawMx();
+  const a=acc[sel];
+  $("#det").innerHTML=`<h3>${esc(a.n)}</h3><div class="meta"><i class="dot" style="background:${segs[a.s][1]}"></i>${esc(segs[a.s][0])} · ${a.ref?"already a Theodo client":"to open"} · potential ${a.p}/5 · access ${a.a}/5</div>
+  <div class="blk"><b>Why now</b>${esc(a.why)}</div><div class="blk"><b>The angle</b>${esc(a.ang)}</div><div class="blk"><b>The way in</b>${esc(a.door)}</div>`;
+  $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"to open"}</small></button>`:"").join("");
+};
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".li");if(b){sel=+b.dataset.i;renderAcc();if(innerWidth<900)$("#det").scrollIntoView({behavior:"smooth",block:"nearest"})}});
+renderAcc();
+
+/* plan 90 */
+const phases=[
+ {n:"Days 1 to 30",t:"Understand and earn trust",w:[
+  {w:"Week 1",h:"20 interviews and reading the field",l:["You, the Head of Sales, the Solution Architects and the TF1+, M6 and France TV project leads","The last 10 sales proposals and 3 lost tenders, to understand why"],o:"One page : what I heard, what is blocking"},
+  {w:"Week 2",h:"The account map goes into the CRM",l:["The 21 accounts from proposal 2, each with : contacts, current contracts, renewal date, estimated budget","The gaps in the map : who we do not know yet at Canal+, Radio France or Ligue 1+"],o:"A shared map, updated every week"},
+  {w:"Week 3",h:"The first pipeline committee",l:["Each opportunity with its amount, probability and next step","30 minutes every Monday, with a 5-line summary sent the same day"],o:"A ritual that works without me"},
+  {w:"Week 4",h:"2 quick wins, then the direction note",l:["The TF1+ case ready to send : a one-pager with figures, Claire Basini's testimonial, visuals","The website's media page fixed : clients shown, media text, testimonial","A 2-page note : the state of the practice and 3 priorities, agreed with you"],o:"2 visible deliverables in one month"}]},
+ {n:"Days 31 to 60",t:"Structure the offer and the sales engine",w:[
+  {w:"Weeks 5 and 6",h:"A packaged AI offer",l:["The use case you choose becomes an offer : one-pager, 12-week pilot, price, demo","Built with the Data & AI team, tested with a friendly client before release"],o:"An offer ready to present"},
+  {w:"Week 7",h:"The tender kit",l:["A library of standard answers, references and CVs","A calendar of expected tenders in the sector, public included"],o:"Less time spent per answer"},
+  {w:"Week 8",h:"The practice dashboard",l:["Revenue, margin per project, staffing and pipeline on a single page","Updated every week for your meeting with management"],o:"The dashboard in place"},
+  {w:"Weeks 5 to 8",h:"3 deepening meetings",l:["TF1, M6 and France TV : present the AI offer to business teams, not only the CIO","Prepare each meeting like an executive committee : problem, figures, proposal"],o:"3 discussions open beyond the CIO"}]},
+ {n:"Days 61 to 90",t:"Launch and measure",w:[
+  {w:"Weeks 9 and 10",h:"The first pilot on the table",l:["A pilot proposal sent to an existing client, with its figures-based goal","Staffing and planning closed with the teams"],o:"A pilot proposed, ideally signed"},
+  {w:"Weeks 9 to 12",h:"3 new accounts opened through the network",l:["Mediawan through Noor Sadar and Antoine Viargues (White Lion Films)","Federation Studios through Serge Hayat, Canal+ through Pascal Caucheteux's contact"],o:"3 first qualified meetings"},
+  {w:"Week 11",h:"Séries Mania, 23 to 25 March",l:["The TF1+ talk and the list of 12 dinner guests","Meetings booked in advance with the target accounts attending"],o:"The sector's first big event"},
+  {w:"Week 12",h:"Review and next steps",l:["Day 90 indicators, compared with the goals set on day 30","The plan for the next 6 months, and the first Theodo Media breakfast"],o:"A clear decision on what comes next"}]}
+];
+let phSel=0;
+const renderPh=()=>{
+  $("#ph").innerHTML=phases.map((x,i)=>`<button class="phb ${i===phSel?"on":""}" data-i="${i}"><b>${esc(x.n)}</b>${esc(x.t)}</button>`).join("");
+  $("#wk").innerHTML=phases[phSel].w.map((w,i)=>`<div class="wkc" style="animation-delay:${i*70}ms"><div class="w">${esc(w.w)}</div><h3>${esc(w.h)}</h3><ul>${w.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="out">${esc(w.o)}</div></div>`).join("");
+};
+$("#ph").addEventListener("click",e=>{const b=e.target.closest(".phb");if(b){phSel=+b.dataset.i;renderPh()}});
+renderPh();
+
+/* proposition 3 */
+const ev=[
+ {n:"Prix Agence Média",d:"25 January",l:"Théâtre du Lido, Paris",s:25/31,e:25/31,m:0,p:2,lane:1,why:"The media agencies' evening, with The Media Leader and UDECAM : 600 professionals in 2026, advertisers, agencies and ad sales houses in the same room.",who:"Alice and the Key Account Manager.",fmt:"Networking evening, meetings with ad sales houses"},
+ {n:"Médias en Seine",d:"date to be confirmed",l:"Maison de la Radio et de la Musique, Paris",s:0,e:1,m:0,p:1,lane:2,why:"The media innovation event, run by Les Echos and Le Parisien : heads of TV, press and radio, in central Paris.",who:"Alice, a Data & AI expert, and a client to share their story.",fmt:"Talk on AI in newsrooms and ad sales"},
+ {n:"FIPADOC",d:"22 to 30 January",l:"Biarritz",s:22/31,e:30/31,m:0,p:3,lane:0,why:"Documentaries : producers and public channels.",who:"Only if a catalogue pilot is under way.",fmt:"Targeted visit"},
+ {n:"Luchon Festival",d:"3 to 6 February",l:"Luchon",s:3/28,e:6/28,m:1,p:3,lane:1,why:"French TV drama and programming heads.",who:"Alice, if a client is there.",fmt:"Targeted meetings"},
+ {n:"Séries Mania Forum",d:"23 to 25 March",l:"Lille Grand Palais",s:23/31,e:25/31,m:2,p:1,lane:0,why:"5,200 professionals from 75 countries : channels, platforms, producers and buyers together over 3 days.",who:"Alice, a Solution Architect, and TF1 to talk about TF1+. Nicolas Lhermitte (Iconoclast) advised me to go.",fmt:"Talk on innovation and a dinner for 12 decision-makers"},
+ {n:"Assises du journalisme",d:"20 to 26 March",l:"Tours",s:20/31,e:26/31,m:2,p:3,lane:1,why:"More than 6,000 citizens, journalists and newsroom heads : press and public broadcasting talk AI and trust.",who:"A Data & AI expert, if a press client is under way.",fmt:"Listening and press meetings"},
+ {n:"Future of TV Advertising",d:"31 March",l:"Pathé Palace, Paris",s:31/31,e:31/31,m:2,p:1,lane:2,why:"A day on TV advertising with The Media Leader : ad sales houses, platforms, advertisers, agencies, adtechs and measurement. Exactly the audience for ad sales ready for AI agents.",who:"Alice and the Key Account Manager.",fmt:"Meetings with ad sales heads"},
+ {n:"Cannes Film Festival",d:"11 to 22 May",l:"Cannes",s:11/31,e:22/31,m:4,p:2,lane:0,why:"Where deals get signed : group heads, distributors and platforms.",who:"Alice and a group partner.",fmt:"Private lunch for 10 digital directors"},
+ {n:"Monte-Carlo TV",d:"11 to 15 June",l:"Monaco",s:11/30,e:15/30,m:5,p:3,lane:2,why:"Channels and platforms, a more intimate setting.",who:"Depending on the meetings secured.",fmt:"Meetings"},
+ {n:"Annecy and MIFA",d:"13 to 19 June",l:"Annecy",s:13/30,e:19/30,m:5,p:3,lane:1,why:"Animation, fully adopting AI in production.",who:"A Data & AI expert.",fmt:"Panel on AI in production"},
+ {n:"VivaTech",d:"16 to 19 June",l:"Paris",s:16/30,e:19/30,m:5,p:2,lane:0,why:"CEOs and digital heads from every sector, media included.",who:"Alice and the Data & AI team.",fmt:"Demo of ad sales ready for AI agents"},
+ {n:"Cannes Lions",d:"21 to 25 June",l:"Cannes",s:21/30,e:25/30,m:5,p:2,lane:2,why:"Advertisers, agencies and ad sales houses : the audience for ad sales ready for AI agents.",who:"Alice and an ad sales client.",fmt:"Breakfast on agent-based buying"},
+ {n:"IBC",d:"10 to 13 September",l:"Amsterdam",s:10/30,e:13/30,m:8,p:3,lane:0,why:"Europe's broadcast tech show : partners and vendors.",who:"The Solution Architects.",fmt:"Watch and partners"},
+ {n:"Ad sales terms season",d:"Sept. to Oct.",l:"Paris",s:.5,e:1.5,m:8,p:2,lane:1,why:"Ad sales houses publish next year's terms : the moment they buy tools.",who:"Alice and the Key Account Manager.",fmt:"Meetings with ad sales heads"},
+ {n:"MIPCOM",d:"18 to 21 October",l:"Cannes",s:18/31,e:21/31,m:9,p:1,lane:0,why:"12,000 delegates from 110 countries : international, Canal+ after MultiChoice, distributors.",who:"Alice and Theodo UK.",fmt:"Targeted meetings and a talk on the universal app"},
+ {n:"SATIS",d:"9 and 10 November",l:"Docks de Paris, Saint-Denis",s:9/30,e:10/30,m:10,p:1,lane:0,why:"8,350 attendees in 2026 : tech, broadcast and AI teams. The MediaClub, which I am a member of, partners with the show.",who:"A Solution Architect, a client, and me for introductions.",fmt:"« AI in production » case study"}
+];
+const mn=["Jan.","Feb.","Mar.","Apr.","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."];
+$("#months").innerHTML=mn.map(m=>`<span>${m}</span>`).join("");
+let evSel=ev.findIndex(x=>x.n==="Séries Mania Forum");
+const pc=p=>"p"+p;
+const renderEv=()=>{
+  $("#lanes").innerHTML=mn.map((m,mi)=>`<div>${ev.map((x,i)=>x.m===mi?`<button class="ev ${pc(x.p)} ${i===evSel?"on":""}" data-i="${i}">${esc(x.n)}<br><span style="font-weight:400;opacity:.9">${esc(x.d.replace(/ (January|February|March|May|June|September|October|November)/g,"").replace("date to be confirmed","TBC").replace(" to October","-Oct."))}</span></button>`:"").join("")}</div>`).join("");
+  $("#evlist").innerHTML=ev.map((x,i)=>`<button class="li ${i===evSel?"on":""}" data-i="${i}"><i class="dot" style="background:${x.p===1?"var(--or)":x.p===2?"var(--bl)":"var(--ink3)"};margin:0"></i>${esc(x.n)}<small>${esc(x.d)}</small></button>`).join("");
+  const x=ev[evSel];
+  $("#evcard").innerHTML=`<div class="kk">The event picked in the calendar</div><h3>${esc(x.n)}</h3><div class="meta src" style="margin:4px 0 10px">${x.d==="date to be confirmed"?"2027, date to be confirmed":esc(x.d)+" 2027"} · ${esc(x.l)}</div><div class="blk" style="border-top:0"><b>Why go</b>${esc(x.why)}</div><div class="blk"><b>Who to bring</b>${esc(x.who)}</div><div class="blk"><b>The format</b>${esc(x.fmt)}</div>`;
+};
+const pick=e=>{const b=e.target.closest("[data-i]");if(b){evSel=+b.dataset.i;renderEv()}};
+$("#lanes").addEventListener("click",pick);$("#evlist").addEventListener("click",pick);
+renderEv();
+const cvd=$("#cvd");document.querySelectorAll("[data-cv]").forEach(b=>b.addEventListener("click",()=>{cvd.showModal?cvd.showModal():cvd.setAttribute("open","")}));
+cvd.addEventListener("click",e=>{if(e.target===cvd||e.target.closest("[data-close]"))cvd.close()});
+const plan=[
+ ["January : Médias en Seine and Prix Agence Média","Get seen by media leaders and ad sales houses from the start of the year.","Médias en Seine"],
+ ["March : Séries Mania and Future of TV Advertising","A talk on TF1+, a dinner for 12 decision-makers, then ad sales houses in Paris.","Séries Mania Forum"],
+ ["June : VivaTech and Cannes Lions","The demo of ad sales ready for AI agents, in front of advertisers and agencies.","VivaTech"],
+ ["October : MIPCOM","International : Canal+ after MultiChoice, distributors, with Theodo UK.","MIPCOM"],
+ ["November : SATIS","An « AI in production » case study with a client.","SATIS"],
+ ["All year : an in-house format","1 Theodo Media breakfast per quarter, 15 decision-makers, a client telling their story.",""]];
+const renderPlan=()=>{$("#evplan").innerHTML=plan.map(([h,t,n])=>`<li><button type="button" class="pl ${n&&ev[evSel].n===n?"on":""}" data-n="${esc(n)}"><b>${esc(h)}</b>${esc(t)}</button></li>`).join("")};
+$("#evplan").addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b||!b.dataset.n)return;const k=ev.findIndex(x=>x.n===b.dataset.n);if(k>=0){evSel=k;renderEv();renderPlan()}});
+renderPlan();
+$("#lanes").addEventListener("click",()=>renderPlan());$("#evlist").addEventListener("click",()=>renderPlan());
+}
+</script>
+</body></html>
