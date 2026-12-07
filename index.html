@@ -890,7 +890,7 @@ const renderEv=()=>{
   const x=ev[evSel];
   $("#evcard").innerHTML=`<div class="kk">L'événement choisi dans le calendrier</div><h3>${esc(x.n)}</h3><div class="meta src" style="margin:4px 0 10px">${x.d==="date à confirmer"?"2027, date à confirmer":esc(x.d)+" 2027"} · ${esc(x.l)}</div><div class="blk" style="border-top:0"><b>Pourquoi y aller</b>${esc(x.why)}</div><div class="blk"><b>Qui emmener</b>${esc(x.who)}</div><div class="blk"><b>Le format</b>${esc(x.fmt)}</div>`;
 };
-const pick=e=>{const b=e.target.closest("[data-i]");if(b){evSel=+b.dataset.i;renderEv()}};
+const pick=e=>{const b=e.target.closest("[data-i]");if(b){plHouse=false;evSel=+b.dataset.i;renderEv()}};
 $("#lanes").addEventListener("click",pick);$("#evlist").addEventListener("click",pick);
 renderEv();
 const cvd=$("#cvd");document.querySelectorAll("[data-cv]").forEach(b=>b.addEventListener("click",()=>{cvd.showModal?cvd.showModal():cvd.setAttribute("open","")}));
@@ -902,8 +902,9 @@ const plan=[
  ["Octobre : MIPCOM","L'international : Canal+ après MultiChoice, les distributeurs, avec Theodo UK.","MIPCOM"],
  ["Novembre : SATIS","Un retour d'expérience « IA en production » avec un client.","SATIS"],
  ["Toute l'année : un format maison","1 petit-déjeuner Theodo Média par trimestre, 15 décideurs, un client qui raconte.",""]];
-const renderPlan=()=>{$("#evplan").innerHTML=plan.map(([h,t,n])=>`<li><button type="button" class="pl ${n&&ev[evSel].n===n?"on":""}" data-n="${esc(n)}"><b>${esc(h)}</b>${esc(t)}</button></li>`).join("")};
-$("#evplan").addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b||!b.dataset.n)return;const k=ev.findIndex(x=>x.n===b.dataset.n);if(k>=0){evSel=k;renderEv();renderPlan()}});
+let plHouse=false;
+const renderPlan=()=>{$("#evplan").innerHTML=plan.map(([h,t,n])=>`<li><button type="button" class="pl ${(n&&!plHouse&&ev[evSel].n===n)||(!n&&plHouse)?"on":""}" data-n="${esc(n)}"><b>${esc(h)}</b>${esc(t)}</button></li>`).join("")};
+$("#evplan").addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b)return;if(!b.dataset.n){plHouse=true;$("#evcard").innerHTML=`<div class="kk">Le format maison</div><h3>Le petit-déjeuner Theodo Média</h3><div class="meta src" style="margin:4px 0 10px">Toute l'année, 1 par trimestre · chez Theodo, Paris 17e</div><div class="blk" style="border-top:0"><b>Pourquoi y aller</b>Un rendez-vous à nous, sans attendre les salons : 15 décideurs (DSI, revenus, contenus) réunis autour d'un client qui raconte son projet.</div><div class="blk"><b>Qui emmener</b>Alice, un client qui témoigne (TF1+ par exemple) et un Solution Architect.</div><div class="blk"><b>Le format</b>1 h 30 le matin : un retour client, une démo, des échanges, et un compte rendu envoyé le jour même.</div>`;document.querySelectorAll("#lanes .ev.on,#evlist .li.on").forEach(x=>x.classList.remove("on"));renderPlan();return}plHouse=false;const k=ev.findIndex(x=>x.n===b.dataset.n);if(k>=0){evSel=k;renderEv();renderPlan()}});
 renderPlan();
 $("#lanes").addEventListener("click",()=>renderPlan());$("#evlist").addEventListener("click",()=>renderPlan());
 }
