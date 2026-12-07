@@ -114,7 +114,9 @@ tr.us td{background:var(--or2)}
 .need i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:14px;color:var(--ink3)}
 .need.on{border-color:var(--or);background:var(--or2)}
 .need.on i{background:var(--or);color:#fff}
-.ans{background:var(--bg);border:2px solid var(--or);border-radius:18px;padding:24px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.ans{background:var(--bg);border:2px solid var(--or);border-radius:18px;padding:24px;min-height:100%;display:grid;align-items:center}
+.ans>.a{grid-area:1/1;visibility:hidden}
+.ans>.a.on{visibility:visible}
 .ans h3{font-size:22px;margin-bottom:8px}
 .ans .lab{font-size:13px;font-weight:600;color:var(--or);margin-top:16px;display:block}
 .ans p{font-size:15.5px}
@@ -635,8 +637,7 @@ const needs=[
 let nSel=0;
 const renderNeeds=()=>{
   $("#needs").innerHTML=needs.map((x,i)=>`<button class="need ${i===nSel?"on":""}" data-i="${i}"><i>${i+1}</i>${esc(x.q)}</button>`).join("");
-  const x=needs[nSel];
-  $("#ans").innerHTML=`<span class="lab" style="margin-top:0">La tension</span><p>${esc(x.t)}</p><span class="lab">Ma proposition</span><h3>${esc(x.h)}</h3><p>${esc(x.r)}</p>`;
+  $("#ans").innerHTML=needs.map((x,i)=>`<div class="a ${i===nSel?"on":""}"><span class="lab" style="margin-top:0">La tension</span><p>${esc(x.t)}</p><span class="lab">Ma proposition</span><h3>${esc(x.h)}</h3><p>${esc(x.r)}</p></div>`).join("");
 };
 $("#needs").addEventListener("click",e=>{const b=e.target.closest(".need");if(b){nSel=+b.dataset.i;renderNeeds()}});
 renderNeeds();
