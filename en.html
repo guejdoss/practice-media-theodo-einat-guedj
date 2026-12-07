@@ -243,18 +243,18 @@ tr.us td{background:var(--or2)}
 /* 90 jours */
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
 .phb{border:0;border-radius:14px;padding:14px 16px;text-align:left;background:var(--bg2);color:var(--ink2);min-height:60px}
-.phb b{display:block;color:var(--ink);font-size:16px}
+.phb b{display:block;color:var(--ink);font-size:19px}.phb{font-size:16px}
 .phb.on{background:var(--or);color:#fff}
 .phb.on b{color:#fff}
 .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
 .wkc{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);animation:pop .35s both}
-.wkc .w{font-size:13px;font-weight:600;color:var(--bl)}
-.wkc h3{font-size:17px;margin:2px 0 8px}
-.wkc ul{padding-left:18px;font-size:15px;display:grid;gap:4px}
-.wkc .out{margin-top:10px;font-size:14px;background:var(--or2);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.wkc .w{font-size:15px;font-weight:600;color:var(--bl)}
+.wkc h3{font-size:21px;margin:2px 0 8px}
+.wkc ul{padding-left:18px;font-size:17px;display:grid;gap:4px}
+.wkc .out{margin-top:10px;font-size:16px;background:var(--or2);border-radius:10px;padding:8px 12px;color:var(--ink)}
 .j90{margin-top:16px;border:2px solid var(--bl);border-radius:16px;padding:20px 22px}
 .j90 h3{margin-bottom:10px}
-.j90 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;padding-left:18px;font-size:15px}
+.j90 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;padding-left:18px;font-size:17px}
 @media(max-width:760px){.phs{grid-template-columns:1fr}.wk{grid-template-columns:1fr}.j90 ul{grid-template-columns:1fr}}
 
 /* fin */
@@ -313,12 +313,38 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
 .pl b{display:block;color:var(--ink)}
 .evcard .kk{font-size:13px;font-weight:600;color:var(--or);margin-bottom:4px}
 @media(max-width:600px){.film{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:1fr}.who2{grid-template-columns:1fr}.who2 span{transform:rotate(90deg);justify-self:center}}
+
+.pil ul.sub>li>ul{list-style:disc;padding-left:18px;margin-top:4px;display:grid;gap:3px;font-size:14.5px}
+.pil a{color:var(--or);font-weight:600}
+.step{font-size:clamp(17px,1.4vw,21px)!important;gap:12px!important}
+.step b{width:36px!important;height:36px!important;font-size:17px!important}
+.fg{background:var(--bg);border:1.5px solid var(--or)}
+.fg .pp{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fg .pp em{font-style:normal;font-size:13.5px;font-weight:600;background:var(--or2);color:var(--ink);border-radius:999px;padding:4px 10px}
+.sec{align-items:center!important}
+h3 .or{color:var(--or)}
+.pitch{background:var(--bl2);border-radius:18px;padding:20px 22px;margin:18px 0 8px}
+.pitch h3{margin-bottom:8px}
+.pitch ol{padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.pitch li b{color:var(--ink)}
+.tile{flex-direction:column;align-items:stretch!important;justify-content:space-between;gap:4px;position:relative;overflow:hidden}
+.tile .gi{position:absolute;right:-6px;top:-6px;width:56%;opacity:.28}
+.tile .gi svg{width:100%;height:auto;stroke:#fff;fill:none;stroke-width:1.6}
+.tile.ad .gi svg{stroke:#3a160c}
+.tile small{font-size:11.5px;font-weight:500;opacity:.85;position:relative}
+.tile strong{font-size:14px;line-height:1.2;position:relative}
+.tile .pg{height:4px;border-radius:2px;background:rgba(255,255,255,.3);position:relative}
+.tile .pg i{display:block;height:100%;width:62%;background:#fff;border-radius:2px}
+.cell{cursor:pointer}
+.cell.pick{outline:2px solid var(--or);outline-offset:1px}
+.det .intro{font-size:15px}
+.det .intro ul{padding-left:18px;margin-top:8px;display:grid;gap:4px}
 </style>
 </head>
 <body>
 <header class="bar"><div class="in">
   <a class="brand" href="#moi"><img src="einat.jpg" alt=""><div><b>Einat Guedj</b><span>Media, Leisure & Entertainment practice</span></div></a>
-  <nav class="nav" id="nav"><a href="#moi">Who I am</a><a href="#practice">The practice</a><a href="#secteur">The sector</a><a href="#enjeu">The challenge</a><a href="#propositions">My 3 proposals</a><a href="#ensuite">Next time</a><a href="#jours">My 90 days</a></nav>
+  <nav class="nav" id="nav"><a href="#moi">Who I am</a><a href="#practice">The practice</a><a href="#secteur">The sector</a><a href="#enjeu">The challenge</a><a href="#propositions">My 3 proposals</a><a href="#ensuite">What next</a><a href="#jours">My 90 days</a></nav>
   <span class="lng"><a href="index.html">FR</a><a class="on" href="en.html">EN</a></span>
   <a class="cta" href="#contact">Contact me</a>
 </div></header>
@@ -333,25 +359,37 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
     </div>
   </div>
   <div class="pillars">
-    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>My past experience</h3></div><ul>
-      <li><b>3 years at Onepoint</b>, operational strategy consulting for executive teams</li>
-      <li><b>12 % lower costs</b> across a whole entity of a large insurer</li>
-      <li><b>An online bank launched</b> with more than 100 people coordinated</li>
-      <li><b>A CEO supported</b> in his first months in the role</li>
-      <li><b>2 years at Bpifrance</b> : more than 20 structured financings, more than 100 guarantees</li>
+    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div><h3>My past experience</h3></div><ul class="sub">
+      <li><b>3 years at Onepoint</b> : operational strategy consulting for executive teams and on large transformation projects. A few flagship missions :<ul>
+        <li><b>Operational efficiency programme</b> : 12 % lower costs across a whole entity of a large insurer</li>
+        <li><b>Leading the launch of L by LCL</b> : coordinating more than 100 people, preparing decision committees</li>
+        <li><b>Supporting a CEO</b> in his first months in the role</li></ul></li>
+      <li><b>2 years at Bpifrance</b> :<ul>
+        <li>+20 structured financings</li>
+        <li>+100 guarantees assessed and granted</li></ul></li>
     </ul></div>
     <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>My appetite for AI</h3></div><ul>
       <li><b>A series recommendation app</b>, designed and built on my own</li>
-      <li><b>Websites for small businesses</b>, coded and put online end to end, with booking</li>
+      <li><b>Website creation</b> for small businesses, with booking : <a href="https://guejdoss.github.io/sites-web/" target="_blank" rel="noopener">see my sites</a></li>
       <li><b>AI agents</b> connected to my tools (calendar, email, Notion) that run my processes</li>
-      <li><b>An Instagram account</b> that posts on its own</li>
-      <li><b>Claude and Notion training</b> for teams and freelancers</li>
+      <li><b>An Instagram account that posts on its own</b>, for my dog-walking side business : <a href="https://www.instagram.com/les_balades_des_pattounes/" target="_blank" rel="noopener">Instagram</a> and <a href="https://guejdoss.github.io/balades-des-pattounes/" target="_blank" rel="noopener">the website</a></li>
+      <li><b>Claude and Notion training</b> for teams and freelancers : <a href="https://guejdoss.github.io/formations-claude/" target="_blank" rel="noopener">see the training</a></li>
     </ul></div>
-    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 6l2 4M12 6l2 4M17 6l2 4"/></svg></div><h3>My passion for entertainment</h3></div><ul>
-      <li><b>Production with Facteur Humain</b> (Michael Zaluski) : Lenaïg's music video « Plus rien à offrir », directed by Amall Thami, shot in one day ; a photo shoot with Young Thug ; a collaboration with Schott</li>
-      <li><b>People I have met, and projects under discussion</b> : Pascal Caucheteux (Why Not Productions), Serge Hayat (Cinémage, Federation Studios), Nicolas Lhermitte (Iconoclast), Noor Sadar and Antoine Viargues (White Lion Films, Mediawan)</li>
-      <li><b>Artists</b> : the young directors of Facteur Humain, actress Mélissa Guers (The Girl with a Bracelet, César nominee)</li>
-      <li><b>Channels</b> : Muriel (France Télévisions) ; member of the MediaClub</li>
+    <div class="pil"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 6l2 4M12 6l2 4M17 6l2 4"/></svg></div><h3>My passion for entertainment</h3></div><ul class="sub">
+      <li><b>Production with Facteur Humain</b> (Michael Zaluski) :<ul>
+        <li>Lenaïg's music video « Plus rien à offrir », directed by Amall Thami, shot in one day</li>
+        <li>a photo shoot with Young Thug, a collaboration with Schott</li></ul></li>
+      <li><b>My producer contacts</b>, met in person, with projects under discussion :<ul>
+        <li>Pascal Caucheteux (Why Not Productions)</li>
+        <li>Serge Hayat (Cinémage, Federation Studios)</li>
+        <li>Nicolas Lhermitte (Iconoclast)</li>
+        <li>Noor Sadar and Antoine Viargues (White Lion Films, Mediawan)</li></ul></li>
+      <li><b>Supporting artists</b> :<ul>
+        <li>young director Johan Lévy</li>
+        <li>actress Mélissa Guers (The Girl with a Bracelet, César nominee)</li></ul></li>
+      <li><b>Channels</b> :<ul>
+        <li>Muriel Attal (communications director, France Télévisions), who met me to discuss my plan to join the audiovisual sector and shared my profile</li>
+        <li>Member of the MediaClub</li></ul></li>
     </ul></div>
   </div>
   <div class="acts">
@@ -369,17 +407,17 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
   <p class="lead">I see it from the outside : on the left, what I understand of what it does ; on the right, questions rather than certainties. This is what I would like to test with you.</p>
   <div class="shift">
     <div class="col a"><h3>What I understand</h3><ul>
-      <li><b>What it sells</b><span>Apps and streaming platforms on every screen : mobile, web, connected TV</span></li>
+      <li><b>What it sells</b><span>Apps and platforms on every screen : Universal App, TV and mobile apps, product design, AI-ready platforms, replatforming, strategic design (Media page on theodo.com)</span></li>
       <li><b>To whom</b><span>Mostly to tech and digital departments</span></li>
       <li><b>Its flagship case</b><span>TF1+ : 13 platforms in less than 6 months</span></li>
       <li><b>Its clients</b><span>TF1, M6, France TV, RMC BFM, PMU, Pass Culture (shown on theodo.com)</span></li>
     </ul></div>
     <div class="arrow"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#ff512c"/><path d="M18 28h20M31 21l7 7-7 7" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div class="col b"><h3>My questions for tomorrow</h3><ul>
-      <li><b>What it sells</b><span>Also sell data, AI and consulting, with a measured business result ?</span></li>
-      <li><b>To whom</b><span>Also talk to CEOs, revenue heads and ad sales houses ?</span></li>
-      <li><b>Its proof</b><span>Short 12-week AI pilots to convince ?</span></li>
-      <li><b>Its clients</b><span>Open Canal+, Radio France, Mediawan or Ligue 1+ ?</span></li>
+    <div class="col b"><h3>My questions for the practice's future</h3><ul>
+      <li><b>What it sells</b><span>Add data, AI and consulting to apps, to sell a measurable result : more ad revenue, fewer cancellations ?</span></li>
+      <li><b>To whom</b><span>Convince, beyond tech teams, the people who own revenue : the CEO, the revenue head, the ad sales house ?</span></li>
+      <li><b>Its proof</b><span>Prove the value of AI with a short first project (12 weeks, a figures-based goal), before signing a big programme ?</span></li>
+      <li><b>Its clients</b><span>Open new accounts : Canal+, Radio France, Mediawan, Ligue 1+, and others ?</span></li>
     </ul></div>
   </div>
 </div></section>
@@ -403,7 +441,7 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
     </div>
   </div>
   <div class="figs">
-    <div class="fg"><b>6M</b><span>streamers on france.tv in May 2026 (+36 %), 5.7M on TF1+ (+50 %)</span><i>Jean-Jaurès, 06/2026</i></div>
+    <div class="fg"><b>+36 to +50 %</b><span>more streamers in one year, May 2026</span><div class="pp"><em>france.tv : 6M</em><em>TF1+ : 5.7M</em></div><i>Jean-Jaurès, 06/2026</i></div>
     <div class="fg"><b>€80M</b><span>of savings at M6 by 2030, with AI as a lever</span><i>Telesatellite, 02/2026</i></div>
     <div class="fg"><b>€41</b><span>of subscriptions per month per household in 2026, versus €49 in 2025</span><i>Jean-Jaurès, 06/2026</i></div>
     <div class="fg"><b>~9 %</b><span>of voluntary SVOD cancellations each month</span><i>Jean-Jaurès, 06/2026</i></div>
@@ -411,13 +449,16 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
     <div class="fg"><b>-11 %</b><span>linear ads at TF1, the leader, in Q1 2026, with a 2.8 % margin</span><i>Jean-Jaurès, 06/2026</i></div>
     <div class="fg"><b>-€167.8M</b><span>for public broadcasting over 2026-2028, including -€65M for France TV in 2026</span><i>French Senate, 2026 budget opinion</i></div>
   </div>
-  <h3 style="margin-top:40px;font-size:22px">Against the competition, Theodo can be the one that goes from framing to production</h3>
+  <h3 style="margin-top:40px;font-size:24px">Against the competition, <span class="or">Theodo can stand out through its tech strength, put to work for media and entertainment</span></h3><p style="margin:6px 0 4px;font-size:15.5px">My conviction : consulting firms can talk to executive committees but do not build, integrators build but do not know the sector. A tech practice that speaks the language of media, with references like TF1+, has a place to take.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Player</th><th>What it sells</th><th>Its strength</th><th>Its limit</th></tr></thead>
     <tbody>
-      <tr><td>BearingPoint, Media, Culture & Entertainment</td><td data-l="Sells">Consulting : editorial projects, subscription offers, ad sales, ticketing, cost plans</td><td data-l="Strength">Access to executive committees, around thirty specialised consultants</td><td data-l="Limit">Does not build : the recommendation stays on slides</td></tr>
+      <tr><td>Specialised consulting firms, such as BearingPoint's Media, Culture & Entertainment practice</td><td data-l="Sells">Consulting : editorial projects, subscription offers, ad sales, ticketing, cost plans</td><td data-l="Strength">Access to executive committees, around thirty specialised consultants</td><td data-l="Limit">Does not build : the recommendation stays on slides</td></tr>
       <tr><td>Big Four and large firms</td><td data-l="Sells">Platform strategy and transformation</td><td data-l="Strength">Brand and relationships with CEOs</td><td data-l="Limit">Expensive, often subcontract delivery</td></tr>
-      <tr><td>Large integrators</td><td data-l="Sells">Build and run at scale</td><td data-l="Strength">Capacity and framework contracts</td><td data-l="Limit">Heavy and slow</td></tr>
+      <tr><td>Large integrators and IT services firms</td><td data-l="Sells">Build and run at scale</td><td data-l="Strength">Capacity and framework contracts</td><td data-l="Limit">Heavy and slow, not media specialists</td></tr>
+      <tr><td>Digital agencies and studios</td><td data-l="Sells">Design, websites and apps, user experience</td><td data-l="Strength">Creativity, close to marketing</td><td data-l="Limit">Little data and AI in production</td></tr>
+      <tr><td>Media software vendors (recommendation, adtech, archives)</td><td data-l="Sells">Ready-made products</td><td data-l="Strength">Quick to deploy</td><td data-l="Limit">Not tailored to each group's business</td></tr>
+      <tr><td>The groups' in-house teams (IT, AI labs)</td><td data-l="Sells">Their own projects</td><td data-l="Strength">Know the house</td><td data-l="Limit">Short of hands and perspective</td></tr>
       <tr class="us"><td>Theodo, Media, Leisure & Entertainment practice</td><td data-l="Sells">From framing to production : apps, TV, data, AI</td><td data-l="Strength">References like TF1+, the Lean Tech method, the group's Data & AI team</td><td data-l="Limit">My question : is it seen as the CIO's partner more than the CEO's ?</td></tr>
     </tbody>
   </table></div>
@@ -437,7 +478,10 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
 <section class="band" id="propositions"><div class="in">
   <div class="step"><b>4</b>My 3 proposals</div>
   <h2>To answer them, 3 proposals already under construction</h2>
-  <p class="lead">An AI offer to sell to CEOs, the accounts to open first, and the events where the sector's leaders meet.</p>
+  <div class="pitch"><h3>My 30-second pitch</h3><ol>
+    <li><b>What to sell :</b> 3 concrete AI projects channels can launch in 12 weeks. A home that adapts to each viewer, to sell more ads. A catalogue described by AI, to find, subtitle and resell archives. An ad sales house that advertisers' AI agents can read, so as not to miss the ad buying of 2027.</li>
+    <li><b>To whom :</b> 21 accounts ranked by potential and ease of entry, each with my angle and my way in.</li>
+    <li><b>Where to meet them :</b> a 2027 calendar of the events where the sector's leaders meet, and what we do there.</li></ol></div>
 
   <div class="prop" id="ia">
     <div class="ph3"><b>1</b><h2>An AI offer to sell to CEOs : 3 use cases</h2></div>
@@ -474,19 +518,19 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
     <div class="evlist" id="evlist"></div>
     <div class="legend"><span><i class="dot" style="background:var(--or)"></i>Must go</span><span><i class="dot" style="background:var(--bl)"></i>Useful</span><span><i class="dot" style="background:var(--ink3)"></i>If the calendar allows</span></div>
     <div class="evd">
-      <div class="evcard" id="evcard"></div>
       <div class="plan">
         <div class="kk" style="font-size:13px;font-weight:600;color:var(--or);margin-bottom:4px">Click a step to see the event</div><h3>The plan I would propose</h3>
         <ol id="evplan"></ol>
       </div>
+      <div class="evcard" id="evcard"></div>
     </div>
     <span class="src" id="evsrc">Dates : official event websites and the Mediakwest, The Media Leader, UDECAM and Assises du journalisme calendars, read on 07/12/2026. Médias en Seine : 2027 date not published yet.</span>
   </div>
 </div></section>
 
 <section class="band alt" id="ensuite"><div class="in">
-  <div class="step"><b>5</b>Next time</div>
-  <h2>3 other ideas for next time</h2>
+  <div class="step"><b>5</b>What next</div>
+  <h2>3 other projects I would like to propose to you</h2>
   <div class="next">
     <div class="nx"><h3>Run the pipeline and the tenders</h3><ul><li>A weekly dashboard : accounts, opportunities, tenders, pricing, pitches</li><li>A 30-minute ritual every Monday</li><li>My Onepoint reflex : frame, compare options, decide in committee</li></ul></div>
     <div class="nx"><h3>Look at the Media page through a client's eyes</h3><p>3 points already spotted on theodo.com :</p><ul><li>the clients block shows « No items found »</li><li>the Replatforming text talks about e-commerce, not media</li><li>the TF1 testimonial photo has a wrong alt text</li></ul></div>
@@ -516,7 +560,7 @@ dialog#cvd::backdrop{background:rgba(10,16,26,.65)}
     <p>I am looking to join the practice full time. To start fast, I see 3 options.</p>
     <div class="opts">
       <div class="opt"><b>1. A 4 to 6-week freelance mission</b>Full time, on a precise deliverable : the AI offer, the accounts in the CRM or the 2027 events plan. The simplest way for both of us to try.</div>
-      <div class="opt"><b>2. An open role in the practice</b>Key Account Manager Media & Entertainment, or another team need you see for me.</div>
+      <div class="opt"><b>2. An open role in the practice</b><ul style="padding-left:18px;margin-top:4px"><li>Key Account Manager Media & Entertainment</li><li>Another team need you see for me ?</li></ul></div>
       <div class="opt"><b>3. A role we create together</b>Based on the practice's needs, for example Chief of Staff : pipeline, tenders, client meetings, events.</div>
     </div>
     <div class="acts">
@@ -593,7 +637,7 @@ let nSel=0;
 const renderNeeds=()=>{
   $("#needs").innerHTML=needs.map((x,i)=>`<button class="need ${i===nSel?"on":""}" data-i="${i}"><i>${i+1}</i>${esc(x.q)}</button>`).join("");
   const x=needs[nSel];
-  $("#ans").innerHTML=`<span class="lab" style="margin-top:0">The tension</span><p>${esc(x.t)}</p><span class="lab">My proposal</span><h3>${esc(x.h)}</h3><p>${esc(x.r)}</p><div style="margin-top:12px">${x.caps.map(c=>`<span class="cap">${esc(c)}</span>`).join("")}</div>`;
+  $("#ans").innerHTML=`<span class="lab" style="margin-top:0">The tension</span><p>${esc(x.t)}</p><span class="lab">My proposal</span><h3>${esc(x.h)}</h3><p>${esc(x.r)}</p>`;
 };
 $("#needs").addEventListener("click",e=>{const b=e.target.closest(".need");if(b){nSel=+b.dataset.i;renderNeeds()}});
 renderNeeds();
@@ -619,10 +663,11 @@ const cases=[
   who:"TF1 Pub, M6 Unlimited, FranceTV Publicité, Canal+ Brand Solutions, radio and press ad sales",
   proof:"The project is played with the revenue team, not only the CIO. It is the way into executive committees."}
 ];
+const IC={play:'<path d="M8 5l11 7-11 7z"/>',mag:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',ad:'<path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',chef:'<path d="M6 14a4 4 0 1 1 3-7 4 4 0 0 1 6 0 4 4 0 1 1 3 7v6H6z"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/>'};
 const profiles={
- "Series fan":[["Resume : episode 6","#294f73"],["Sunday crime drama","#5b3a8c"],["Series-targeted ad","ad"],["New saga","#1c7c54"],["Short comedy","#8c5a3a"],["Most watched","#346795"],["Targeted ad","ad"],["Mini-series","#3a6c8c"]],
- "Sports fan":[["Live : multiplex","#1c7c54"],["3-min highlights","#294f73"],["Sports ad","ad"],["Pre-match","#346795"],["Goals of the week","#2d6a4f"],["Football talk","#5b3a8c"],["Targeted ad","ad"],["Sports doc","#8c5a3a"]],
- "Family viewing":[["Cartoon","#c2410c"],["Family game show","#294f73"],["Family ad","ad"],["Evening film","#5b3a8c"],["Animal doc","#1c7c54"],["Cooking show","#8c5a3a"],["Targeted ad","ad"],["Entertainment show","#346795"]]
+ "Series fan":{liked:"HPI",t:[["Resume","HPI, season 4, episode 6","#294f73","play",1],["Sunday crime drama","Les Rivières pourpres","#5b3a8c","mag"],["Ad slot","Ad targeted at series fans","ad","ad"],["New saga","Le Bureau des légendes","#1c7c54","star"],["Same humour","Astrid et Raphaëlle","#8c5a3a","mag"],["Same heroine","Capitaine Marleau","#346795","star"],["Ad slot","Targeted ad","ad","ad"],["Same format","Section de recherches","#3a6c8c","play"]]},
+ "Sports fan":{liked:"Téléfoot",t:[["Live","Ligue 1, the multiplex","#1c7c54","live",0],["3-min highlights","The last Classique","#294f73","ball"],["Ad slot","Sports-targeted ad","ad","ad"],["Pre-match","Téléfoot","#346795","ball"],["Goals","Goals of the week","#2d6a4f","ball"],["The debate","L'Équipe du soir","#5b3a8c","mic"],["Ad slot","Targeted ad","ad","ad"],["Sports doc","Behind the scenes of a club","#8c5a3a","film"]]},
+ "Family viewing":{liked:"Koh-Lanta",t:[["For kids","Miraculous","#c2410c","star"],["Family game show","Koh-Lanta","#294f73","home"],["Ad slot","Family-targeted ad","ad","ad"],["Evening film","Les Visiteurs","#5b3a8c","film"],["Same adventure","The Voice","#1c7c54","mic"],["Cooking","Top Chef","#8c5a3a","chef"],["Ad slot","Targeted ad","ad","ad"],["Entertainment","Mask Singer","#346795","star"]]}
 };
 let curCase=0,curProf="Series fan",timers=[];
 const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
@@ -630,9 +675,9 @@ const tabs=$("#tabs");
 tabs.innerHTML=cases.map((c,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(c.name)}</button>`).join("");
 tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;curCase=+b.dataset.i;tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));renderCase()});
 const renderRails=()=>{
-  const p=profiles[curProf];
-  const tiles=(a,o)=>a.map((t,i)=>`<button type="button" class="tile ${t[1]==="ad"?"ad":""}" data-t="${i+o}" style="${t[1]==="ad"?"":"background:"+t[1]};animation-delay:${i*60}ms">${esc(t[0])}</button>`).join("");
-  return `<div class="rail"><p>For you</p><div class="row">${tiles(p.slice(0,4),0)}</div></div><div class="rail"><p>Because you liked</p><div class="row">${tiles(p.slice(4),4)}</div></div>`;
+  const p=profiles[curProf].t;
+  const tiles=(a,o)=>a.map((t,i)=>`<button type="button" class="tile ${t[2]==="ad"?"ad":""}" data-t="${i+o}" style="${t[2]==="ad"?"":"background:linear-gradient(160deg,"+t[2]+","+t[2]+"cc)"};animation-delay:${i*60}ms"><span class="gi"><svg viewBox="0 0 24 24">${IC[t[3]]}</svg></span><small>${esc(t[0])}</small><span><strong>${esc(t[1])}</strong>${t[4]?'<span class="pg" style="display:block;margin-top:6px"><i></i></span>':""}</span></button>`).join("");
+  return `<div class="rail"><p>Recommended for this profile</p><div class="row">${tiles(p.slice(0,4),0)}</div></div><div class="rail"><p>Because this profile liked ${esc(profiles[curProf].liked)}</p><div class="row">${tiles(p.slice(4),4)}</div></div>`;
 };
 const renderDemo=()=>{
   clearT();
@@ -640,7 +685,7 @@ const renderDemo=()=>{
   if(c.k==="A"){
     d.innerHTML=`<div class="t"><span>Demo : pick a profile, the home rebuilds itself. Click a tile to see why it is there.</span></div><div class="chips">${Object.keys(profiles).map(p=>`<button class="chip ${p===curProf?"on":""}" data-p="${esc(p)}">${esc(p)}</button>`).join("")}</div><div class="why" id="why"></div><div id="rails">${renderRails()}</div>`;
     const theme={"Series fan":"watches series in the evening, several episodes in a row","Sports fan":"watches live sport and short highlights","Family viewing":"watches as a family, in the early evening, shows for everyone"};
-    const why=i=>{const t=profiles[curProf][i];$("#why").innerHTML=t[1]==="ad"?`<b>Ad slot.</b> Placed where attention is highest, and sold at a higher price to the advertiser because the audience is targeted : « ${esc(curProf.toLowerCase())} ».`:i<4?`<b>${esc(t[0])}.</b> Recommended because this profile ${esc(theme[curProf])}. The editorial team stays in control : highlights, rights, protection of younger viewers.`:`<b>${esc(t[0])}.</b> Suggested because this profile liked a similar show : same genre, same length, same time of day.`;$("#rails").querySelectorAll(".tile").forEach(x=>x.classList.toggle("sel",+x.dataset.t===i))};
+    const why=i=>{const t=profiles[curProf].t[i];$("#why").innerHTML=t[2]==="ad"?`<b>Ad slot.</b> Placed where attention is highest, and sold at a higher price to the advertiser because the audience is targeted : « ${esc(curProf.toLowerCase())} ».`:i<4?`<b>${esc(t[1])}.</b> Recommended because this profile ${esc(theme[curProf])}. The editorial team stays in control : highlights, rights, protection of younger viewers.`:`<b>${esc(t[1])}.</b> Suggested because this profile liked ${esc(profiles[curProf].liked)} : same genre, same length, same time of day.`;$("#rails").querySelectorAll(".tile").forEach(x=>x.classList.toggle("sel",+x.dataset.t===i))};
     $("#rails").onclick=e=>{const b=e.target.closest(".tile");if(b)why(+b.dataset.t)};
     d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{curProf=b.dataset.p;d.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));$("#rails").innerHTML=renderRails();why(2)});
     why(2);
@@ -711,11 +756,11 @@ const acc=[
  {n:"FDJ United",s:"l",ref:0,p:3,a:2,why:"Group expanding in Europe after its acquisitions.",ang:"App and personalisation.",door:"To build."},
  {n:"Compagnie des Alpes",s:"l",ref:0,p:3,a:2,why:"Parks and resorts : ticketing, dynamic pricing and visitor app.",ang:"Personalisation and attendance data.",door:"To build."}
 ];
-let segOn="all",sel=0;
+let segOn="all",sel=-1,cellSel=null;
 $("#lg").innerHTML=`<span><i class="ring"></i>Already a Theodo client</span><span><i class="hot"></i>Priority targets</span>`;
 const filt=$("#filt");
 filt.innerHTML=`<button class="fb on" data-s="all">All</button>`+Object.entries(segs).map(([k,v])=>`<button class="fb" data-s="${k}"><i class="dot" style="background:${v[1]};margin:0"></i>${esc(v[0])}</button>`).join("")+`<button class="fb" data-s="ref">Already Theodo clients</button>`;
-filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(vis.length&&!vis.includes(sel))sel=vis[0];renderAcc()});
+filt.addEventListener("click",e=>{const b=e.target.closest(".fb");if(!b)return;segOn=b.dataset.s;filt.querySelectorAll(".fb").forEach(x=>x.classList.toggle("on",x===b));const vis=acc.map((a,i)=>i).filter(show);if(!vis.includes(sel))sel=-1;renderAcc()});
 const show=i=>segOn==="all"||(segOn==="ref"?acc[i].ref:acc[i].s===segOn);
 const mx=$("#mx");
 const band=v=>v>=4?2:v===3?1:0;
@@ -727,15 +772,22 @@ const drawMx=()=>{
     [0,1,2].forEach(ac=>{
       const hot=pr===2&&ac>=1;
       const items=acc.map((a,i)=>[a,i]).filter(([a,i])=>show(i)&&band(a.p)===pr&&band(a.a)===ac);
-      o+=`<div class="cell ${hot?"hot":""}" style="grid-row:${ri+1};grid-column:${ac+2}"><span class="ct" style="${hot?"":"color:var(--ink3)"}">${lab}, ${["hard","medium","easy"][ac]} access${hot?" : priority targets":""}</span>${items.map(([a,i])=>`<button class="ac ${a.ref?"ref":""} ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[a.s][1]};margin:0"></i>${esc(a.n)}</button>`).join("")}</div>`;
+      o+=`<div class="cell ${hot?"hot":""} ${cellSel&&cellSel[0]===pr&&cellSel[1]===ac&&sel<0?"pick":""}" data-pr="${pr}" data-ac="${ac}" style="grid-row:${ri+1};grid-column:${ac+2}"><span class="ct" style="${hot?"":"color:var(--ink3)"}">${lab}, ${["hard","medium","easy"][ac]} access${hot?" : priority targets":""}</span>${items.map(([a,i])=>`<button class="ac ${a.ref?"ref":""} ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[a.s][1]};margin:0"></i>${esc(a.n)}</button>`).join("")}</div>`;
     });
   });
   o+=`<div></div><div class="xl" style="grid-column:2 / span 3">Ease of access →</div>`;
   mx.innerHTML=o;
 };
-mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){sel=+g.dataset.i;renderAcc()}});
+mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){sel=+g.dataset.i;cellSel=null;renderAcc();return}const c=e.target.closest(".cell");if(c){sel=-1;cellSel=[+c.dataset.pr,+c.dataset.ac];renderAcc()}});
 const renderAcc=()=>{
   drawMx();
+  if(sel<0){
+    if(!cellSel){$("#det").innerHTML=`<h3>How to read the map</h3><div class="intro"><p>Each account is placed by its potential for the practice (top to bottom) and how easy it is to get in (left to right).</p><ul><li>Top right, in orange : priority targets</li><li>A black outline : already a Theodo client</li><li>Click a cell for a summary, or an account for its details</li></ul></div>`}
+    else{const [pr,ac]=cellSel;const its=acc.filter((a,i)=>show(i)&&band(a.p)===pr&&band(a.a)===ac);const lab=["low","medium","high"][pr],acl=["hard","medium","easy"][ac];
+      $("#det").innerHTML=`<h3>${lab[0].toUpperCase()+lab.slice(1)} potential, ${acl} access</h3><div class="intro"><p>${its.length} account${its.length>1?"s":""}${its.length?" : "+its.map(a=>esc(a.n)).join(", "):""}.</p><p style="margin-top:8px">${pr===2&&ac>=1?"These are my priority targets : high potential and a way in already there.":pr===2?"High potential, but access is still to build : this is where my network can help.":ac===2?"Easy to get into : good first projects to build references.":"To watch, without putting energy in right away."}</p><p style="margin-top:8px;color:var(--ink3)">Click an account to see its details.</p></div>`}
+    $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"to open"}</small></button>`:"").join("");
+    return;
+  }
   const a=acc[sel];
   $("#det").innerHTML=`<h3>${esc(a.n)}</h3><div class="meta"><i class="dot" style="background:${segs[a.s][1]}"></i>${esc(segs[a.s][0])} · ${a.ref?"already a Theodo client":"to open"} · potential ${a.p}/5 · access ${a.a}/5</div>
   <div class="blk"><b>Why now</b>${esc(a.why)}</div><div class="blk"><b>The angle</b>${esc(a.ang)}</div><div class="blk"><b>The way in</b>${esc(a.door)}</div>`;
