@@ -353,6 +353,26 @@ h3 .or{color:var(--or)}
 .det .intro{font-size:15px}
 .det .intro ul{padding-left:18px;margin-top:8px;display:grid;gap:4px}
 li>ul{list-style-type:circle!important}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.pcard{display:flex;flex-direction:column;gap:8px;background:var(--bl2);border-radius:18px;padding:20px;color:var(--ink2,inherit);text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--or);transform:translateY(-2px)}
+.pcard .hd{display:flex;align-items:center;gap:10px}
+.pcard .ic{flex:none;width:40px;height:40px;border-radius:11px;background:var(--or);display:grid;place-items:center}
+.pcard .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pcard .hd b{font-size:17px;color:var(--ink)}
+.pcard .big{font-size:34px;font-weight:700;color:var(--or);line-height:1}
+.pcard .big small{font-size:15px;font-weight:600;color:var(--ink);margin-left:6px}
+.pcard ul{padding-left:18px;display:grid;gap:3px;font-size:14.5px}
+.pcard .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--or)}
+.pv{width:100%;height:auto;margin:4px 0 2px}
+.pv text{font-size:8.5px;fill:var(--ink3);font-family:inherit}
+.pv .v1{fill:var(--bg2)}.pv .v2{fill:var(--or)}.pv .v3{fill:var(--line)}
+.pv .o{fill:var(--or)}.pv .b{fill:var(--bl)}.pv .g{fill:var(--line)}.pv .ax{stroke:var(--line);stroke-width:1.5;fill:none}
+@media(max-width:860px){.pcards{grid-template-columns:1fr}}
+.btn.b{border-color:var(--bl);color:var(--bl)}
+.ask .acts .btn.b{background:transparent;border-color:#fff;color:#fff}
+.acts .tel{margin:0 2px 0 6px;font-size:16px}
+.net{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:#fff;background:var(--or);border-radius:999px;padding:2px 8px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -409,16 +429,17 @@ li>ul{list-style-type:circle!important}
         <li>young director Yohan Levy</li>
         <li>actress Mélissa Guers (The Girl with a Bracelet, César nominee)</li></ul></li>
       <li><b>Channels</b> : Muriel Attal (communications director, France Télévisions) and Jérémie Khiat (head of comedy at Canal+, reporting to Maxime Saada), personal acquaintances, and I am a member of the MediaClub</li>
+      <li><b>A network that becomes a sales force</b> : ways into channels, studios and producers, and needs spotted early, which I turn into meetings and proposals for the practice</li>
     </ul></div>
   </div>
   <div class="acts">
     <button class="btn f" type="button" data-cv><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>My CV</button>
+    <span class="tel">06 31 35 09 82</span>
     <a class="btn" href="tel:+33631350982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
     <a class="btn" href="https://wa.me/33631350982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/></svg>WhatsApp</a>
     <a class="btn" href="sms:+33631350982" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Text</a>
-    <a class="btn" href="mailto:einat.guedj@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
-    <a class="btn" href="https://www.linkedin.com/in/einat-guedj/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
-    <span class="tel">06 31 35 09 82</span>
+    <a class="btn b" href="mailto:einat.guedj@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+    <a class="btn b" href="https://www.linkedin.com/in/einat-guedj/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
   </div>
 </div></section>
 
@@ -498,17 +519,7 @@ li>ul{list-style-type:circle!important}
 <section class="band" id="propositions"><div class="in">
   <div class="step"><b>4</b>My 3 proposals</div>
   <h2>To answer them, 3 proposals already under construction</h2>
-  <div class="pitch"><h3>My 30-second pitch</h3><ol>
-    <li><b>What to sell :</b> 3 concrete AI projects channels can launch in 12 weeks<ul>
-      <li>a home that adapts to each viewer, to sell more ads</li>
-      <li>a catalogue described by AI, to find, subtitle and resell archives</li>
-      <li>an ad sales house that advertisers' AI agents can read, so as not to miss the ad buying of 2027</li></ul></li>
-    <li><b>To whom :</b> 31 accounts, from media to leisure and entertainment<ul>
-      <li>ranked by potential and ease of entry</li>
-      <li>each with my angle and my way in</li></ul></li>
-    <li><b>Where to meet them :</b> a 2027 calendar<ul>
-      <li>the events where the sector's leaders meet</li>
-      <li>what we do there</li></ul></li></ol></div>
+  <h3 style="margin-top:18px">My 30-second pitch</h3><div class="pcards"><a class="pcard" href="#ia"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><b>What to sell</b></div><div class="big">3<small>AI projects in 12 weeks</small></div><svg class="pv" viewBox="0 0 214 66" aria-hidden="true"><g transform="translate(0,0)"><rect width="66" height="44" rx="7" class="v1"/><rect x="8" y="8" width="50" height="5" rx="2.5" class="v2"/><rect x="8" y="18" width="30" height="4" rx="2" class="v3"/><rect x="8" y="27" width="22" height="4" rx="2" class="v3"/><text x="33" y="60" text-anchor="middle">Home</text></g><g transform="translate(74,0)"><rect width="66" height="44" rx="7" class="v1"/><rect x="8" y="8" width="34" height="5" rx="2.5" class="v2"/><rect x="8" y="18" width="30" height="4" rx="2" class="v3"/><rect x="8" y="27" width="40" height="4" rx="2" class="v3"/><text x="33" y="60" text-anchor="middle">Catalogue</text></g><g transform="translate(148,0)"><rect width="66" height="44" rx="7" class="v1"/><rect x="8" y="8" width="42" height="5" rx="2.5" class="v2"/><rect x="8" y="18" width="30" height="4" rx="2" class="v3"/><rect x="8" y="27" width="30" height="4" rx="2" class="v3"/><text x="33" y="60" text-anchor="middle">Ad sales</text></g></svg><ul><li>a home that adapts to each viewer</li><li>a catalogue described by AI</li><li>an ad sales house AI agents can read</li></ul><span class="go">See the 3 use cases →</span></a><a class="pcard" href="#comptes"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><b>To whom</b></div><div class="big">31<small>accounts</small></div><svg class="pv" viewBox="0 0 196 66" aria-hidden="true"><path d="M2 62h192M2 62V2" class="ax"/><circle cx="12" cy="8" r="5" class="g"/><circle cx="40" cy="8" r="5" class="g"/><circle cx="68" cy="8" r="5" class="b"/><circle cx="96" cy="8" r="5" class="g"/><circle cx="124" cy="8" r="5" class="o"/><circle cx="152" cy="8" r="5" class="o"/><circle cx="180" cy="8" r="5" class="o"/><circle cx="12" cy="22" r="5" class="g"/><circle cx="40" cy="22" r="5" class="g"/><circle cx="68" cy="22" r="5" class="g"/><circle cx="96" cy="22" r="5" class="g"/><circle cx="124" cy="22" r="5" class="o"/><circle cx="152" cy="22" r="5" class="o"/><circle cx="180" cy="22" r="5" class="o"/><circle cx="12" cy="36" r="5" class="g"/><circle cx="40" cy="36" r="5" class="g"/><circle cx="68" cy="36" r="5" class="g"/><circle cx="96" cy="36" r="5" class="g"/><circle cx="124" cy="36" r="5" class="g"/><circle cx="152" cy="36" r="5" class="b"/><circle cx="180" cy="36" r="5" class="g"/><circle cx="12" cy="50" r="5" class="g"/><circle cx="40" cy="50" r="5" class="g"/><circle cx="68" cy="50" r="5" class="g"/><circle cx="96" cy="50" r="5" class="g"/><circle cx="124" cy="50" r="5" class="g"/><circle cx="152" cy="50" r="5" class="g"/><circle cx="180" cy="50" r="5" class="b"/></svg><ul><li>from media to leisure and entertainment</li><li>ranked by potential and ease of entry</li><li>each with my angle and my way in</li></ul><span class="go">See the account map →</span></a><a class="pcard" href="#events"><div class="hd"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></div><b>Where to meet them</b></div><div class="big">2027<small>a calendar</small></div><svg class="pv" viewBox="0 0 196 66" aria-hidden="true"><path d="M2 46h192" class="ax"/><rect x="34.6" y="14" width="14" height="10" rx="3" class="o"/><rect x="44.4" y="30" width="14" height="10" rx="3" class="b"/><rect x="88.4" y="14" width="14" height="10" rx="3" class="o"/><rect x="93.3" y="30" width="14" height="10" rx="3" class="g"/><rect x="145.4" y="14" width="14" height="10" rx="3" class="b"/><rect x="169.9" y="14" width="14" height="10" rx="3" class="o"/><rect x="174.8" y="30" width="14" height="10" rx="3" class="b"/><text x="8.0" y="62" text-anchor="middle">J</text><text x="24.3" y="62" text-anchor="middle">F</text><text x="40.6" y="62" text-anchor="middle">M</text><text x="56.9" y="62" text-anchor="middle">A</text><text x="73.2" y="62" text-anchor="middle">M</text><text x="89.5" y="62" text-anchor="middle">J</text><text x="105.8" y="62" text-anchor="middle">J</text><text x="122.1" y="62" text-anchor="middle">A</text><text x="138.4" y="62" text-anchor="middle">S</text><text x="154.7" y="62" text-anchor="middle">O</text><text x="171.0" y="62" text-anchor="middle">N</text><text x="187.3" y="62" text-anchor="middle">D</text></svg><ul><li>the events where the sector's leaders meet</li><li>what we do there</li></ul><span class="go">See the calendar →</span></a></div>
 
   <div class="prop" id="ia">
     <div class="ph3"><b>1</b><h2>An AI offer to sell to CEOs : 3 use cases</h2></div>
@@ -600,8 +611,7 @@ li>ul{list-style-type:circle!important}
       <div class="opt"><b>3. A role we create together</b>Based on the practice's needs, for example Chief of Staff : pipeline, tenders, client meetings, events.</div>
     </div>
     <div class="acts">
-      <a class="btn" href="tel:+33631350982" target="_blank" rel="noopener">Call</a><a class="btn" href="https://wa.me/33631350982" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="sms:+33631350982" target="_blank" rel="noopener">Text</a><a class="btn" href="mailto:einat.guedj@gmail.com" target="_blank" rel="noopener">Email</a><a class="btn" href="https://www.linkedin.com/in/einat-guedj/" target="_blank" rel="noopener">LinkedIn</a><button class="btn" type="button" data-cv>My CV</button><a class="btn" href="https://guejdoss.github.io/formations-claude/contact.html" target="_blank" rel="noopener">My AI projects</a>
-      <span class="tel">06 31 35 09 82</span>
+      <span class="tel">06 31 35 09 82</span><a class="btn" href="tel:+33631350982" target="_blank" rel="noopener">Call</a><a class="btn" href="https://wa.me/33631350982" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="sms:+33631350982" target="_blank" rel="noopener">Text</a><a class="btn b" href="mailto:einat.guedj@gmail.com" target="_blank" rel="noopener">Email</a><a class="btn b" href="https://www.linkedin.com/in/einat-guedj/" target="_blank" rel="noopener">LinkedIn</a><button class="btn" type="button" data-cv>My CV</button><a class="btn" href="https://guejdoss.github.io/formations-claude/contact.html" target="_blank" rel="noopener">My AI projects</a>
     </div>
   </div>
 </div></section>
@@ -780,8 +790,8 @@ const segs={c:["Channels and ad sales","#ff512c"],p:["Public broadcasting","#294
 const acc=[
  {n:"TF1",s:"c",ref:1,p:5,a:5,why:"Linear ads down 11 % in Q1 2026, 2.8 % margin. TF1+ has been on Netflix since summer 2026, and IA Autopilot arrives in 2027.",ang:"Extend TF1+ : personalised home and ad sales ready for AI agents.",door:"Reference client, testimonial by Claire Basini (deputy CEO)."},
  {n:"M6 Groupe",s:"c",ref:1,p:5,a:4,why:"€80M of savings by 2030 with AI as a lever, more than €200M targeted in streaming in 2028, M6 Agents and Ad Manager+ in January 2027.",ang:"Ad sales ready for AI agents and productivity through AI.",door:"Theodo client (logo on the website)."},
- {n:"France Télévisions",s:"p",ref:1,p:4,a:4,why:"-€65M in 2026, the biggest reorganisation in 20 years, an AI head on the executive committee.",ang:"Indexed catalogue, subtitling and audio description.",door:"Theodo client, and Muriel Attal (communications director), a personal acquaintance."},
- {n:"Canal+",s:"s",ref:1,p:5,a:4,why:"Client since a mission won in January 2026 : expand to ad sales and international. MultiChoice integration, a 100M subscriber goal for 2030, +40 % digital inventory planned in 2027, seller agent announced.",ang:"Universal multi-country app and ad sales ready for AI agents.",door:"Theodo client. Jérémie Khiat (head of comedy, reporting to Maxime Saada), a personal acquaintance."},
+ {n:"France Télévisions",net:1,s:"p",ref:1,p:4,a:4,why:"-€65M in 2026, the biggest reorganisation in 20 years, an AI head on the executive committee.",ang:"Indexed catalogue, subtitling and audio description.",door:"Theodo client, and Muriel Attal (communications director), a personal acquaintance."},
+ {n:"Canal+",net:1,s:"s",ref:1,p:5,a:4,why:"Client since a mission won in January 2026 : expand to ad sales and international. MultiChoice integration, a 100M subscriber goal for 2030, +40 % digital inventory planned in 2027, seller agent announced.",ang:"Universal multi-country app and ad sales ready for AI agents.",door:"Theodo client. Jérémie Khiat (head of comedy, reporting to Maxime Saada), a personal acquaintance."},
  {n:"RMC BFM",s:"c",ref:1,p:3,a:4,why:"News and sport, new owner CMA CGM, which also brings in Brut.",ang:"Personalised home for sport and news.",door:"Theodo client (logo on the website)."},
  {n:"Brut",s:"r",ref:0,p:3,a:3,why:"Bought by CMA CGM : synergies to build with RMC BFM.",ang:"Indexed catalogue and clips for social media.",door:"Same owner as a Theodo client."},
  {n:"Radio France",s:"p",ref:0,p:3,a:2,why:"Real effort of about €20M in 2026, podcasts and app to grow.",ang:"Indexed audio archives and podcast recommendation.",door:"To build."},
@@ -790,16 +800,16 @@ const acc=[
  {n:"Ligue 1+ (LFP Media)",s:"r",ref:0,p:4,a:2,why:"The League broadcasts its own matches : subscribers, ads and clips to grow.",ang:"App on every screen and automatic clips.",door:"To build."},
  {n:"L'Équipe",s:"r",ref:0,p:3,a:2,why:"Press, channel and digital : subscriptions and video to bring together.",ang:"Subscription personalisation.",door:"To build."},
  {n:"Le Figaro",s:"r",ref:0,p:3,a:2,why:"Digital subscriptions and new offers to be visible in AI engines.",ang:"Personalisation and AI-readable data.",door:"To build."},
- {n:"Mediawan",s:"s",ref:0,p:4,a:4,why:"Producers' catalogues to value and sell internationally.",ang:"Indexed catalogue and language versions.",door:"Noor Sadar and Antoine Viargues (White Lion Films, Mediawan group), met in June."},
+ {n:"Mediawan",net:1,s:"s",ref:0,p:4,a:4,why:"Producers' catalogues to value and sell internationally.",ang:"Indexed catalogue and language versions.",door:"Noor Sadar and Antoine Viargues (White Lion Films, Mediawan group), met in June."},
  {n:"Banijay",s:"s",ref:0,p:3,a:2,why:"Huge catalogue of formats to use on platforms.",ang:"Indexed catalogue.",door:"To build through my producer network."},
- {n:"Federation Studios",s:"s",ref:0,p:3,a:4,why:"European series studio : catalogues, co-productions and international sales.",ang:"Indexed catalogue and sales tools.",door:"Serge Hayat (Cinémage, Federation Studios, ESSEC Media & Entertainment chair)."},
+ {n:"Federation Studios",net:1,s:"s",ref:0,p:3,a:4,why:"European series studio : catalogues, co-productions and international sales.",ang:"Indexed catalogue and sales tools.",door:"Serge Hayat (Cinémage, Federation Studios, ESSEC Media & Entertainment chair)."},
  {n:"Deezer",s:"s",ref:1,p:2,a:3,why:"Recommendation at the heart of the product, but strong in-house tech teams.",ang:"Targeted support rather than a big project.",door:"Named in Theodo job offers."},
  {n:"Pass Culture",s:"l",ref:1,p:3,a:4,why:"Cultural recommendation for young people, public budget watched closely.",ang:"Recommendation and conversational search.",door:"Theodo client."},
  {n:"Accor",s:"l",ref:1,p:4,a:3,why:"Leisure and loyalty : personalise the in-app experience.",ang:"Personalisation.",door:"Named in Theodo job offers."},
  {n:"PMU",s:"l",ref:1,p:3,a:4,why:"Live betting : video, data and app at the heart of the product.",ang:"Personalised home and live.",door:"Theodo client (logo on the website)."},
  {n:"FDJ United",s:"l",ref:0,p:3,a:2,why:"Group expanding in Europe after its acquisitions.",ang:"App and personalisation.",door:"To build."},
  {n:"Compagnie des Alpes",s:"l",ref:0,p:3,a:2,why:"Parks and resorts : ticketing, dynamic pricing and visitor app.",ang:"Personalisation and attendance data.",door:"To build."},
- {n:"Asmodee",s:"e",ref:0,p:4,a:3,why:"Board game publisher and distributor (Catan, Dobble…), listed since 2025 : e-commerce, player communities, digital versions of games.",ang:"Player platform and AI-enriched game catalogue.",door:"I know the group well, and I have a contact there through my network."},
+ {n:"Asmodee",net:1,s:"e",ref:0,p:4,a:3,why:"Board game publisher and distributor (Catan, Dobble…), listed since 2025 : e-commerce, player communities, digital versions of games.",ang:"Player platform and AI-enriched game catalogue.",door:"I know the group well, and I have a contact there through my network."},
  {n:"Ubisoft",s:"e",ref:0,p:3,a:2,why:"Video games : new subsidiary with Tencent in 2025, cost-cutting plan, AI in production.",ang:"AI productivity and internal tools.",door:"To build."},
  {n:"Disneyland Paris",s:"l",ref:0,p:4,a:2,why:"Europe's top tourist site, park expanded in 2026 : visitor app, queues, ticketing.",ang:"Visitor app and dynamic pricing.",door:"To build."},
  {n:"Puy du Fou",s:"l",ref:0,p:2,a:3,why:"Park and shows exported abroad : ticketing and visitor experience.",ang:"Visitor app and ticketing.",door:"To build."},
@@ -844,7 +854,7 @@ const renderAcc=()=>{
   }
   const a=acc[sel];
   $("#det").innerHTML=`<h3>${esc(a.n)}</h3><div class="meta"><i class="dot" style="background:${segs[a.s][1]}"></i>${esc(segs[a.s][0])} · ${a.ref?"already a Theodo client":"to open"} · potential ${a.p}/5 · access ${a.a}/5</div>
-  <div class="blk"><b>Why now</b>${esc(a.why)}</div><div class="blk"><b>The angle</b>${esc(a.ang)}</div><div class="blk"><b>The way in</b>${esc(a.door)}</div>`;
+  <div class="blk"><b>Why now</b>${esc(a.why)}</div><div class="blk"><b>The angle</b>${esc(a.ang)}</div><div class="blk"><b>The way in</b>${esc(a.door)}${a.net?`<span class="net">via my network</span>`:""}</div>`;
   $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li ${i===sel?"on":""}" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"to open"}</small></button>`:"").join("");
 };
 $("#list").addEventListener("click",e=>{const b=e.target.closest(".li");if(b){sel=+b.dataset.i;renderAcc();if(innerWidth<900)$("#det").scrollIntoView({behavior:"smooth",block:"nearest"})}});
