@@ -381,7 +381,7 @@ li>ul{list-style-type:circle!important}
 .fs:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--or);font-weight:700;font-size:18px}
 .fs .n{width:28px;height:28px;border-radius:8px;background:var(--or);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
 .fs b{font-size:15px;color:var(--ink);line-height:1.25}
-.fs>span:nth-of-type(2){font-size:14px;line-height:1.4}
+.fs>span:not(.ex){font-size:14px;line-height:1.4}
 .fs .ex{font-size:13.5px;color:var(--ink2,inherit);border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
 .fs .ex i{font-style:normal;font-weight:600;color:var(--bl)}
 @media(max-width:960px){.flow{grid-template-columns:1fr;gap:20px}.fs:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
@@ -429,6 +429,7 @@ li>ul{list-style-type:circle!important}
 .pv .ax2{font-size:8.5px;font-weight:600;fill:var(--ink)}
 .pv .mo{font-size:9px;font-weight:600;fill:var(--ink)}
 .pv .el{font-size:8.5px;font-weight:700;fill:var(--ink)}.pv .pin{stroke:var(--or);stroke-width:1.5}
+.fs .fh{display:flex;align-items:center;gap:10px}.fs .fh .n{flex:none}
 </style>
 </head>
 <body>
@@ -592,7 +593,7 @@ li>ul{list-style-type:circle!important}
     </div>
   </div>
 
-  <div class="meth"><h3>Ma méthode pour vendre, sur un exemple : France TV, déjà client</h3><p class="sub">Comprendre le besoin, le traduire en opportunité, mobiliser les bons experts en interne, porter la proposition seule, puis suivre le projet.</p><div class="flow"><div class="fs"><span class="n">1</span><b>Comprendre le besoin</b><span>Avec la DSI, puis la direction des contenus</span><span class="ex"><i>Exemple :</i> 146 M€ d'effort en 2026, des archives à valoriser</span></div><div class="fs"><span class="n">2</span><b>Le traduire en opportunité</b><span>Une offre concrète, avec un indicateur business</span><span class="ex"><i>Exemple :</i> Le pilote du catalogue indexé : 12 semaines, 1 000 heures d'archives décrites</span></div><div class="fs"><span class="n">3</span><b>Aller chercher les bons profils en interne</b><span>Le tech qui dessine la solution, les experts qui la livrent</span><span class="ex"><i>Exemple :</i> Un Solution Architect, 2 à 3 experts Data & AI, le planning et le prix calés avec eux</span></div><div class="fs"><span class="n">4</span><b>Porter la proposition en autonomie</b><span>Je l'écris et je la défends</span><span class="ex"><i>Exemple :</i> Contexte, offre, équipe, planning, prix, soutenance devant la DSI</span></div><div class="fs"><span class="n">5</span><b>Suivre le projet et préparer la suite</b><span>Le lien client ne s'arrête pas à la signature</span><span class="ex"><i>Exemple :</i> Un point toutes les 2 semaines avec la DSI et les contenus, puis le sous-titrage et l'audiodescription</span></div></div></div>
+  <div class="meth"><h3>Ma méthode pour vendre, sur un exemple : France TV, déjà client</h3><p class="sub">Comprendre le besoin, le traduire en opportunité, mobiliser les bons experts en interne, porter la proposition seule, puis suivre le projet.</p><div class="flow"><div class="fs"><div class="fh"><span class="n">1</span><b>Comprendre le besoin</b></div><span>Avec la DSI, puis la direction des contenus</span><span class="ex"><i>Exemple :</i> 146 M€ d'effort en 2026, des archives à valoriser</span></div><div class="fs"><div class="fh"><span class="n">2</span><b>Le traduire en opportunité</b></div><span>Une offre concrète, avec un indicateur business</span><span class="ex"><i>Exemple :</i> Le pilote du catalogue indexé : 12 semaines, 1 000 heures d'archives décrites</span></div><div class="fs"><div class="fh"><span class="n">3</span><b>Aller chercher les bons profils en interne</b></div><span>Le tech qui dessine la solution, les experts qui la livrent</span><span class="ex"><i>Exemple :</i> Un Solution Architect, 2 à 3 experts Data & AI, le planning et le prix calés avec eux</span></div><div class="fs"><div class="fh"><span class="n">4</span><b>Porter la proposition en autonomie</b></div><span>Je l'écris et je la défends</span><span class="ex"><i>Exemple :</i> Contexte, offre, équipe, planning, prix, soutenance devant la DSI</span></div><div class="fs"><div class="fh"><span class="n">5</span><b>Suivre le projet et préparer la suite</b></div><span>Le lien client ne s'arrête pas à la signature</span><span class="ex"><i>Exemple :</i> Un point toutes les 2 semaines avec la DSI et les contenus, puis le sous-titrage et l'audiodescription</span></div></div></div>
 
   <div class="prop" id="comptes">
     <div class="ph3"><b>2</b><h2>31 comptes : les médias d'abord, puis les loisirs et le divertissement</h2></div>
