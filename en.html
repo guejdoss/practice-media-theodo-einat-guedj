@@ -207,7 +207,7 @@ tr.us td{background:var(--or2)}
 .cell .ct{width:100%;font-size:12px;font-weight:600;color:var(--ink3)}
 .cell.hot .ct{color:var(--or)}
 .ac{border:2px solid transparent;background:var(--bg2);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px;font-weight:500;display:inline-flex;gap:6px;align-items:center;color:var(--ink);min-height:32px;text-align:left}
-.cell.hot .ac{background:var(--bg)}
+.cell.hot .ac{background:var(--bg2)}
 .ac.ref{border-color:var(--bl);background:var(--bl)!important;color:light-dark(#fff,#0f1722);font-weight:600}
 .ac.ref .ck{font-size:12px;margin-left:2px}
 .ac.on{background:var(--or2)!important;border-color:var(--or)}
@@ -387,6 +387,24 @@ li>ul{list-style-type:circle!important}
 .ac{border-radius:999px;white-space:nowrap}
 .ac.ext{border:2px dashed var(--line);background:transparent!important;opacity:.85}
 .ac.ext.ref{border-style:dashed;border-color:var(--bl);background:transparent!important;color:var(--ink)}
+.cs-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cs-n{font-size:34px;font-weight:700;color:var(--or);line-height:1}
+.cs-tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--bg2);color:var(--ink)}
+.cs-tag.hot{background:var(--or);color:#fff}
+.cs-msg{border-left:4px solid var(--or);background:var(--bg2);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mc{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;cursor:pointer;color:var(--ink);font:inherit}
+.mc:hover{border-color:var(--or)}
+.mc.ref{border-color:var(--bl)}.mc.ext{border-style:dashed}
+.mc .t{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .s{font-size:12px;color:var(--ink3)}
+.mc .mpl{display:flex;gap:4px;flex-wrap:wrap}
+.mc .mpl span{font-size:11px;font-weight:600;border-radius:999px;padding:2px 7px;background:var(--bg2)}
+.mc .mpl .c{background:var(--bl);color:light-dark(#fff,#0f1722)}.mc .mpl .r{background:var(--or);color:#fff}
+.mc .mbar{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;font-size:11px;color:var(--ink3)}
+.mc .mbar i{display:block;height:5px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.mc .mbar i b{position:absolute;inset:0 auto 0 0;background:var(--or);border-radius:3px}
+.cs-hint{margin-top:10px;font-size:13.5px;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -851,13 +869,13 @@ const drawMx=()=>{
   o+=`<div></div><div class="xl" style="grid-column:2 / span 3">Ease of access →</div>`;
   mx.innerHTML=o;
 };
-mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){sel=+g.dataset.i;cellSel=null;renderAcc();return}const c=e.target.closest(".cell");if(c){sel=-1;cellSel=[+c.dataset.pr,+c.dataset.ac];renderAcc()}});
+mx.addEventListener("click",e=>{const g=e.target.closest(".ac");if(g){const i=+g.dataset.i;sel=sel===i?-1:i;cellSel=null;renderAcc();return}const c=e.target.closest(".cell");if(c){const pr=+c.dataset.pr,ac=+c.dataset.ac;const same=cellSel&&cellSel[0]===pr&&cellSel[1]===ac&&sel<0;sel=-1;cellSel=same?null:[pr,ac];renderAcc()}});
+$("#det").addEventListener("click",e=>{const b=e.target.closest(".mc");if(b){sel=+b.dataset.i;renderAcc()}});
 const renderAcc=()=>{
   drawMx();
   if(sel<0){
     if(!cellSel){$("#det").innerHTML=`<h3>How to read the map</h3><div class="intro"><p>Each account is placed by its potential for the practice (top to bottom) and how easy it is to get in (left to right).</p><ul><li>Top right, in orange : priority targets</li><li>In blue with ✓ : already a Theodo client</li><li>Dashed : leisure and entertainment, to widen once media is covered</li><li>Potential and access are my outside assumptions, to be corrected together</li><li><b>Click a cell</b> for a summary, click again to come back here</li><li><b>Click an account</b> to zoom in : why it, my angle, my way in</li></ul></div>`}
-    else{const [pr,ac]=cellSel;const its=acc.filter((a,i)=>show(i)&&band(a.p)===pr&&band(a.a)===ac);const lab=["low","medium","high"][pr],acl=["hard","medium","easy"][ac];
-      $("#det").innerHTML=`<h3>${lab[0].toUpperCase()+lab.slice(1)} potential, ${acl} access</h3><div class="intro"><p>${its.length} account${its.length>1?"s":""}${its.length?" : "+its.map(a=>esc(a.n)).join(", "):""}.</p><p style="margin-top:8px">${pr===2&&ac>=1?"These are my priority targets : high potential and a way in already there.":pr===2?"High potential, but access is still to build : this is where my network can help.":ac===2?"Easy to get into : good first projects to build references.":"To watch, without putting energy in right away."}</p><p style="margin-top:8px;color:var(--ink3)">Click an account to see its details.</p></div>`}
+    else{const [pr,ac]=cellSel;const its=acc.map((a,i)=>[a,i]).filter(([a,i])=>show(i)&&band(a.p)===pr&&band(a.a)===ac);const lab=["low","medium","high"][pr],acl=["hard","medium","easy"][ac];const hot=pr===2&&ac>=1;const msg=hot?"These are my priority targets : high potential and a way in already there.":pr===2?"High potential, but access is still to build : this is where my network can help.":ac===2?"Easy to get into : good first projects to build references.":"To watch, without putting energy in right away.";$("#det").innerHTML=`<h3>${lab[0].toUpperCase()+lab.slice(1)} potential, ${acl} access</h3>`+`<div class="cs-top"><span class="cs-n">${its.length}</span><span>${`account${its.length>1?"s":""}`}</span>${hot?`<span class="cs-tag hot">Priority targets</span>`:""}</div><div class="cs-msg">${msg}</div><div class="cs-grid">${its.map(([a,i])=>`<button class="mc ${a.ref?"ref":""} ${"le".includes(a.s)?"ext":""}" data-i="${i}"><span class="t"><i class="dot" style="background:${segs[a.s][1]};margin:0;flex:none"></i>${esc(a.n)}</span><span class="s">${esc(segs[a.s][0])}</span><span class="mpl">${a.ref?`<span class="c">✓ client</span>`:`<span>to open</span>`}${a.net?`<span class="r">my network</span>`:""}</span><span class="mbar">Potential<i><b style="width:${a.p*20}%"></b></i>Access<i><b style="width:${a.a*20}%;background:var(--bl)"></b></i></span></button>`).join("")}</div><p class="cs-hint">Click an account to zoom in, or click the cell again to go back to the whole map.</p>`}
     $("#list").innerHTML=acc.map((x,i)=>show(i)?`<button class="li" data-i="${i}"><i class="dot" style="background:${segs[x.s][1]};margin:0"></i>${esc(x.n)}<small>${x.ref?"client":"to open"}</small></button>`:"").join("");
     return;
   }
